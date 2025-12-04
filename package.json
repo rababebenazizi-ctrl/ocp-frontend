@@ -8,6 +8,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
+    "start": "vite preview --port 8080 --host",
     "typecheck": "tsc --noEmit -p tsconfig.app.json"
   },
   "dependencies": {
