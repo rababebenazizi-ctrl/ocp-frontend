@@ -1,0 +1,42 @@
+<svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ocpGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#34D399;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#14B8A6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0891B2;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Hexagon -->
+  <path
+    d="M50 5 L85 27.5 L85 72.5 L50 95 L15 72.5 L15 27.5 Z"
+    fill="url(#ocpGradient)"
+    stroke="white"
+    stroke-width="2"
+  />
+
+  <!-- Industrial gear symbol -->
+  <circle cx="50" cy="50" r="18" fill="white" opacity="0.95" />
+
+  <!-- Gear teeth -->
+  <path
+    d="M50 28 L52 32 L48 32 Z
+       M72 50 L68 52 L68 48 Z
+       M50 72 L48 68 L52 68 Z
+       M28 50 L32 48 L32 52 Z
+       M65 35 L63 38 L61 35 Z
+       M65 65 L61 65 L63 62 Z
+       M35 65 L39 65 L37 62 Z
+       M35 35 L37 38 L39 35 Z"
+    fill="url(#ocpGradient)"
+  />
+
+  <!-- Center circle -->
+  <circle cx="50" cy="50" r="8" fill="url(#ocpGradient)" />
+
+  <!-- Industrial lines -->
+  <line x1="50" y1="42" x2="50" y2="35" stroke="url(#ocpGradient)" stroke-width="2" />
+  <line x1="50" y1="58" x2="50" y2="65" stroke="url(#ocpGradient)" stroke-width="2" />
+  <line x1="42" y1="50" x2="35" y2="50" stroke="url(#ocpGradient)" stroke-width="2" />
+  <line x1="58" y1="50" x2="65" y2="50" stroke="url(#ocpGradient)" stroke-width="2" />
+</svg>
