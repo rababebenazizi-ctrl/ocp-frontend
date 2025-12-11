@@ -78,10 +78,14 @@ export default function Assistant() {
       console.error('Error fetching messages:', error);
     }
 
-    if (data) {
-      console.log('Loaded messages:', data.length);
-      setMessages(data);
-    }
+    if (data && Array.isArray(data)) {
+  console.log("Loaded messages:", data.length);
+  setMessages(data);
+} else {
+  console.warn("Invalid messages data:", data);
+  setMessages([]);
+}
+
     setLoadingMessages(false);
   };
 
