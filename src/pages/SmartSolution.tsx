@@ -3,6 +3,7 @@ import { Bot, Menu, X } from 'lucide-react';
 import { supabase, ChatConversation, ChatMessage } from '../lib/supabase';
 import { useAuth } from '../hooks/useAuth';
 import { useChat } from '../hooks/useChat';
+import { useLanguage } from '../hooks/useLanguage';
 import Header from '../components/Header/Header';
 import ConversationList from '../components/Chat/ConversationList';
 import ChatBubble from '../components/Chat/ChatBubble';
@@ -17,6 +18,7 @@ export default function SmartSolution() {
   const [showMobileConversations, setShowMobileConversations] = useState(false);
   const { user } = useAuth();
   const { sendMessage, loading, error } = useChat('smart_solution');
+  const { t } = useLanguage();
 
   useEffect(() => {
     if (user) {
@@ -59,19 +61,33 @@ export default function SmartSolution() {
 
   const fetchMessages = async (conversationId: string) => {
     setLoadingMessages(true);
-    const { data, error } = await supabase
-      .from('chat_messages')
-      .select('*')
-      .eq('conversation_id', conversationId)
-      .order('created_at', { ascending: true });
+    try {
+      const { data, error } = await supabase
+        .from('chat_messages')
+        .select('*')
+        .eq('conversation_id', conversationId)
+        .order('created_at', { ascending: true });
 
-    if (error) {
-      console.error('Error fetching messages:', error);
-    }
+      if (error) {
+        console.error('Error fetching messages:', error);
+        setLoadingMessages(false);
+        return;
+      }
 
-    if (data) {
-      console.log('Loaded messages:', data.length);
-      setMessages(data);
+      if (data && Array.isArray(data)) {
+        console.log('Loaded messages:', data.length);
+        const normalizedMessages = data.map(msg => ({
+          ...msg,
+          content: msg.content || '',
+          attachments: Array.isArray(msg.attachments) ? msg.attachments : []
+        }));
+        setMessages(normalizedMessages);
+      } else {
+        setMessages([]);
+      }
+    } catch (err) {
+      console.error('Error in fetchMessages:', err);
+      setMessages([]);
     }
     setLoadingMessages(false);
   };
@@ -81,7 +97,7 @@ export default function SmartSolution() {
 
     const newConversation: Partial<ChatConversation> = {
       user_id: user.id,
-      title: 'Nouvelle solution',
+      title: t.smartSolution.newSolution,
       service_type: 'smart_solution',
     };
 
@@ -144,20 +160,36 @@ export default function SmartSolution() {
       }
     }
 
+    const tempUserMessage: ChatMessage = {
+      id: 'temp-' + Date.now(),
+      conversation_id: conversation.id,
+      user_id: user.id,
+      role: 'user',
+      content,
+      attachments: [],
+      created_at: new Date().toISOString(),
+    };
+
+    setMessages(prev => [...prev, tempUserMessage]);
+
     const { userMessage, assistantMessage } = await sendMessage(
       conversation.id,
       content,
       []
     );
 
-    if (userMessage && assistantMessage) {
-      setMessages(prev => [...prev, userMessage, assistantMessage]);
-    }
+    setMessages(prev => {
+      const withoutTemp = prev.filter(m => m.id !== tempUserMessage.id);
+      if (userMessage && assistantMessage) {
+        return [...withoutTemp, userMessage, assistantMessage];
+      }
+      return withoutTemp;
+    });
   };
 
   return (
     <>
-      <Header title="Générateur de Solutions" subtitle="Générez des solutions intelligentes adaptées à vos besoins industriels" />
+      <Header title={t.smartSolution.title} subtitle={t.smartSolution.subtitle} />
 
       <div className="flex h-[calc(100vh-80px)] lg:h-[calc(100vh-120px)]">
         {/* Mobile Overlay for Conversations */}
@@ -167,7 +199,7 @@ export default function SmartSolution() {
             <div className="absolute left-0 top-0 bottom-0 w-80 max-w-[85vw]">
               <div className="h-full bg-white shadow-xl flex flex-col">
                 <div className="flex items-center justify-between p-4 border-b border-[#E5E7EB]">
-                  <h2 className="text-lg font-bold text-[#1A1F2C]">Conversations</h2>
+                  <h2 className="text-lg font-bold text-[#1A1F2C]">{t.smartSolution.conversations}</h2>
                   <button
                     onClick={() => setShowMobileConversations(false)}
                     className="p-2 hover:bg-[#F3F4F6] rounded-lg transition-colors"
@@ -188,8 +220,9 @@ export default function SmartSolution() {
                       setShowMobileConversations(false);
                     }}
                     onDeleteConversation={handleDeleteConversation}
-                    serviceTitle="OCP Smart Solution"
-                    serviceDescription="Générez des solutions industrielles sur-mesure avec l'IA."
+                    serviceTitle={t.smartSolution.panelTitle}
+                    serviceDescription={t.smartSolution.panelSubtitle}
+                    defaultTitle={t.smartSolution.newSolution}
                     isMobileDrawer={true}
                   />
                 </div>
@@ -204,17 +237,18 @@ export default function SmartSolution() {
           onSelectConversation={setCurrentConversation}
           onNewConversation={handleNewConversation}
           onDeleteConversation={handleDeleteConversation}
-          serviceTitle="OCP Smart Solution"
-          serviceDescription="Générez des solutions industrielles sur-mesure avec l'IA."
+          serviceTitle={t.smartSolution.panelTitle}
+          serviceDescription={t.smartSolution.panelSubtitle}
+          defaultTitle={t.smartSolution.newSolution}
         />
 
-        <div className="flex-1 flex flex-col bg-white w-full">
+        <div className="flex-1 flex flex-col bg-white dark:bg-[#0D1F1A] w-full">
           {currentConversation ? (
             <>
               {/* Mobile Menu Button */}
               <button
                 onClick={() => setShowMobileConversations(true)}
-                className="lg:hidden fixed bottom-20 left-4 z-40 p-3 bg-[#36C98E] text-white rounded-full shadow-lg hover:bg-[#2FA876] transition-colors"
+                className="lg:hidden fixed bottom-20 left-4 z-40 p-3 bg-[#009639] text-white rounded-full shadow-lg hover:bg-[#007A2E] transition-colors"
               >
                 <Menu className="w-6 h-6" />
               </button>
@@ -222,7 +256,7 @@ export default function SmartSolution() {
               <div className="flex-1 overflow-y-auto p-6 space-y-4">
                 {loadingMessages ? (
                   <div className="flex items-center justify-center h-full">
-                    <Loader size="lg" text="Loading messages..." />
+                    <Loader size="lg" text={t.smartSolution.loadingMessages} />
                   </div>
                 ) : messages.length === 0 ? (
                   <div className="flex flex-col items-start pt-8 px-6 space-y-4">
@@ -232,14 +266,14 @@ export default function SmartSolution() {
                       </div>
                       <div className="bg-white border border-[#E5E7EB] rounded-2xl px-4 py-3 shadow-lg hover:shadow-xl transition-shadow duration-300 max-w-2xl">
                         <p className="text-sm text-[#1A1F2C] leading-relaxed mb-3">
-                          Bonjour ! Décrivez vos besoins opérationnels et obtenez des solutions intelligentes.
+                          {t.smartSolution.welcomeMessage}
                         </p>
                         <div className="relative bg-gradient-to-br from-[#F9FAFB] to-white rounded-lg p-3 border border-[#E5E7EB] shadow-sm">
-                          <p className="text-xs font-semibold text-[#1A1F2C] mb-2">Exemples :</p>
+                          <p className="text-xs font-semibold text-[#1A1F2C] mb-2">{t.smartSolution.examples}</p>
                           <ul className="text-xs text-[#6B7280] space-y-1">
-                            <li>• Optimiser le planning de maintenance</li>
-                            <li>• Améliorer le contrôle qualité</li>
-                            <li>• Réduire les coûts opérationnels</li>
+                            <li>{t.smartSolution.example1}</li>
+                            <li>{t.smartSolution.example2}</li>
+                            <li>{t.smartSolution.example3}</li>
                           </ul>
                         </div>
                       </div>
@@ -252,7 +286,7 @@ export default function SmartSolution() {
                       role={message.role}
                       content={message.content}
                       timestamp={message.created_at}
-                      attachments={message.attachments}
+                      attachments={Array.isArray(message.attachments) ? message.attachments : []}
                     />
                   ))
                 )}
@@ -279,17 +313,19 @@ export default function SmartSolution() {
                 onSend={(content) => handleSendMessage(content)}
                 disabled={loading}
                 allowAttachments={false}
+                placeholder={t.assistant.inputPlaceholder}
+                sendButtonText={t.assistant.sendButton}
               />
             </>
           ) : (
             <div className="flex items-center justify-center h-full">
               <div className="text-center">
-                <p className="text-[#6B7280] text-lg mb-4">Aucune conversation sélectionnée</p>
+                <p className="text-[#6B7280] dark:text-slate-400 text-lg mb-4">{t.smartSolution.noConversationSelected}</p>
                 <button
                   onClick={handleNewConversation}
-                  className="px-6 py-3 bg-[#36C98E] text-white rounded-lg font-semibold hover:bg-[#2FA876] transition-all shadow-sm"
+                  className="px-6 py-3 bg-[#009639] text-white rounded-lg font-semibold hover:bg-[#007A2E] transition-all shadow-sm"
                 >
-                  Démarrer une nouvelle solution
+                  {t.smartSolution.startNewSolution}
                 </button>
               </div>
             </div>

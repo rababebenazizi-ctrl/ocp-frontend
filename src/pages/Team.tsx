@@ -84,9 +84,9 @@ export default function Team() {
   const getRoleBadge = (role: string) => {
     switch (role) {
       case 'admin':
-        return 'bg-purple-100 text-purple-700';
+        return 'bg-green-100 text-green-700';
       case 'manager':
-        return 'bg-blue-100 text-blue-700';
+        return 'bg-green-100 text-green-700';
       default:
         return 'bg-gray-100 text-gray-700';
     }
@@ -102,7 +102,7 @@ export default function Team() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-[#F9FAFB]">
+      <div className="flex items-center justify-center min-h-screen bg-white">
         <Loader size="lg" text="Chargement de l'équipe..." />
       </div>
     );
@@ -115,9 +115,9 @@ export default function Team() {
         subtitle="Gérez les membres de votre équipe et leurs permissions"
       />
 
-      <div className="pl-20 pr-4 sm:pl-6 sm:pr-6 lg:pl-8 lg:pr-8 py-6 lg:py-8 space-y-6 bg-[#F9FAFB] min-h-screen max-w-[1920px] mx-auto">
+      <div className="pl-20 pr-4 sm:pl-6 sm:pr-6 lg:pl-8 lg:pr-8 py-6 lg:py-8 space-y-6 bg-white min-h-screen max-w-[1920px] mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-gradient-to-br from-[#3BA3F2] to-[#2B8FD9] rounded-xl shadow-lg p-6 text-white">
+          <div className="bg-gradient-to-br from-[#009639] to-[#007A2E] rounded-xl shadow-lg p-6 text-white">
             <div className="flex items-center justify-between mb-3">
               <Users className="w-8 h-8" />
               <span className="text-xs bg-white/20 px-3 py-1 rounded-full">Total</span>
@@ -126,7 +126,7 @@ export default function Team() {
             <p className="text-white/80 text-sm mt-2">Membres de l'équipe</p>
           </div>
 
-          <div className="bg-gradient-to-br from-[#36C98E] to-[#2BA976] rounded-xl shadow-lg p-6 text-white">
+          <div className="bg-gradient-to-br from-[#009639] to-[#007A2E] rounded-xl shadow-lg p-6 text-white">
             <div className="flex items-center justify-between mb-3">
               <Shield className="w-8 h-8" />
               <span className="text-xs bg-white/20 px-3 py-1 rounded-full">Admins</span>
@@ -160,14 +160,14 @@ export default function Team() {
                 placeholder="Rechercher un membre..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#3BA3F2] focus:border-transparent"
+                className="w-full pl-10 pr-4 py-3 border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#009639] focus:border-transparent"
               />
             </div>
 
             <select
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value)}
-              className="px-4 py-3 border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#3BA3F2] bg-white"
+              className="px-4 py-3 border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#009639] bg-white"
             >
               <option value="all">Tous les rôles</option>
               <option value="admin">Admin</option>
@@ -184,10 +184,10 @@ export default function Team() {
             {filteredMembers.map((member) => (
               <div
                 key={member.id}
-                className="flex items-center justify-between p-4 border border-[#E5E7EB] rounded-lg hover:bg-[#F9FAFB] transition-colors"
+                className="flex items-center justify-between p-4 border border-[#E5E7EB] rounded-lg hover:bg-white transition-colors"
               >
                 <div className="flex items-center gap-4 flex-1">
-                  <div className="w-12 h-12 bg-gradient-to-br from-[#3BA3F2] to-[#2B8FD9] rounded-full flex items-center justify-center text-white font-bold">
+                  <div className="w-12 h-12 bg-gradient-to-br from-[#009639] to-[#007A2E] rounded-full flex items-center justify-center text-white font-bold">
                     {member.full_name?.charAt(0) || member.email.charAt(0).toUpperCase()}
                   </div>
                   <div className="flex-1 min-w-0">
@@ -246,7 +246,7 @@ export default function Team() {
                   value={inviteEmail}
                   onChange={(e) => setInviteEmail(e.target.value)}
                   placeholder="email@exemple.com"
-                  className="w-full px-4 py-3 border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#3BA3F2]"
+                  className="w-full px-4 py-3 border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#009639]"
                 />
               </div>
               <div>
@@ -256,7 +256,7 @@ export default function Team() {
                 <select
                   value={inviteRole}
                   onChange={(e) => setInviteRole(e.target.value)}
-                  className="w-full px-4 py-3 border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#3BA3F2] bg-white"
+                  className="w-full px-4 py-3 border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#009639] bg-white"
                 >
                   <option value="user">Utilisateur</option>
                   <option value="manager">Manager</option>
@@ -267,13 +267,13 @@ export default function Team() {
             <div className="flex gap-3 mt-6">
               <button
                 onClick={() => setInviteDialogOpen(false)}
-                className="flex-1 px-4 py-3 border border-[#E5E7EB] rounded-lg hover:bg-[#F9FAFB] transition-colors font-medium"
+                className="flex-1 px-4 py-3 border border-[#E5E7EB] rounded-lg hover:bg-white transition-colors font-medium"
               >
                 Annuler
               </button>
               <button
                 onClick={handleInvite}
-                className="flex-1 px-4 py-3 bg-[#3BA3F2] text-white rounded-lg hover:bg-[#2B8FD9] transition-colors font-medium"
+                className="flex-1 px-4 py-3 bg-[#009639] text-white rounded-lg hover:bg-[#007A2E] transition-colors font-medium"
               >
                 Envoyer l'invitation
               </button>

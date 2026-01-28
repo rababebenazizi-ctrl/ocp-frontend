@@ -35,9 +35,9 @@ export default function ConfirmDialog({
       button: 'bg-orange-600 hover:bg-orange-700 focus:ring-orange-500'
     },
     info: {
-      icon: 'text-blue-600',
-      iconBg: 'bg-blue-50',
-      button: 'bg-blue-600 hover:bg-blue-700 focus:ring-blue-500'
+      icon: 'text-green-600',
+      iconBg: 'bg-green-50',
+      button: 'bg-green-600 hover:bg-green-700 focus:ring-green-500'
     }
   };
 
@@ -71,7 +71,7 @@ export default function ConfirmDialog({
         <div className="bg-[#F9FAFB] px-6 py-4 rounded-b-2xl flex gap-3 justify-end">
           <button
             onClick={onCancel}
-            className="px-5 py-2.5 text-sm font-medium text-[#6B7280] bg-white border border-[#E5E7EB] rounded-lg hover:bg-[#F9FAFB] hover:border-[#D1D5DB] focus:outline-none focus:ring-2 focus:ring-[#3BA3F2] focus:ring-offset-2 transition-all duration-200"
+            className="px-5 py-2.5 text-sm font-medium text-[#6B7280] bg-white border border-[#E5E7EB] rounded-lg hover:bg-[#F9FAFB] hover:border-[#D1D5DB] focus:outline-none focus:ring-2 focus:ring-[#009639] focus:ring-offset-2 transition-all duration-200"
           >
             {cancelText}
           </button>

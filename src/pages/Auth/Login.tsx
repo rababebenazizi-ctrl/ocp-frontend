@@ -28,20 +28,20 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#1E2E4A] via-[#274569] to-[#1E2E4A] flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <div className="flex justify-center mb-4">
-            <OCPIndustrieLogo size="lg" showText={false} />
+    <div className="min-h-screen bg-white flex items-center justify-center p-4">
+      <div className="w-full max-w-lg">
+        <div className="text-center mb-6">
+          <div className="flex justify-center mb-3">
+            <OCPIndustrieLogo size="md" showText={false} />
           </div>
-          <h1 className="text-3xl font-bold text-white mb-2">OCP Smart Industrie</h1>
-          <p className="text-white/70">Connectez-vous à votre compte</p>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">OCP Smart Industrie</h1>
+          <p className="text-gray-600">Connectez-vous à votre compte</p>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-2xl p-8">
-          <h2 className="text-2xl font-bold text-[#1A1F2C] mb-6">Connexion</h2>
+        <div className="bg-white rounded-2xl shadow-xl border border-gray-200 p-6">
+          <h2 className="text-2xl font-bold text-gray-900 mb-5">Connexion</h2>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-4">
             {error && (
               <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm">
                 {error}
@@ -58,7 +58,7 @@ export default function Login() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 border border-[#E5E7EB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#36C98E]"
+                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#009639] text-gray-900"
                   placeholder="votre@email.com"
                   required
                 />
@@ -75,7 +75,7 @@ export default function Login() {
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 border border-[#E5E7EB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#36C98E]"
+                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#009639] text-gray-900"
                   placeholder="••••••••"
                   required
                 />
@@ -85,7 +85,7 @@ export default function Login() {
             <div className="flex items-center justify-end">
               <Link
                 to="/forgot-password"
-                className="text-sm text-[#2563EB] hover:text-[#1E3A8A] font-medium"
+                className="text-sm text-[#009639] hover:text-[#007A2E] font-medium"
               >
                 Mot de passe oublié ?
               </Link>
@@ -94,7 +94,7 @@ export default function Login() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-gradient-to-r from-[#36C98E] to-[#3BA3F2] text-white py-3 rounded-xl font-semibold hover:from-[#2EAF7B] hover:to-[#2389D9] transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+              className="w-full bg-[#009639] text-white py-3 rounded-xl font-semibold hover:bg-[#007A2E] transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
             >
               {loading ? (
                 <>
@@ -107,11 +107,11 @@ export default function Login() {
             </button>
           </form>
 
-          <p className="mt-8 text-center text-sm text-slate-600">
+          <p className="mt-6 text-center text-sm text-gray-600">
             Vous n'avez pas de compte ?{' '}
             <Link
               to="/register"
-              className="text-[#36C98E] hover:text-[#2EAF7B] font-semibold"
+              className="text-[#009639] hover:text-[#007A2E] font-semibold"
             >
               Créer un compte
             </Link>

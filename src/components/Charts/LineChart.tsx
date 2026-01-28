@@ -13,7 +13,7 @@ interface LineChartProps {
   percentage?: number;
 }
 
-export default function LineChart({ data, title, color = '#3BA3F2', trend, percentage }: LineChartProps) {
+export default function LineChart({ data, title, color = '#009639', trend, percentage }: LineChartProps) {
   const maxValue = Math.max(...data.map(d => d.value));
   const minValue = Math.min(...data.map(d => d.value));
   const range = maxValue - minValue || 1;

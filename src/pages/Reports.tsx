@@ -22,8 +22,8 @@ export default function Reports() {
       title: 'Rapport d\'Utilisation',
       description: 'Statistiques détaillées d\'utilisation de la plateforme',
       icon: Activity,
-      color: 'text-[#3BA3F2]',
-      bgColor: 'bg-gradient-to-br from-[#E3F2FD] to-[#BBDEFB]',
+      color: 'text-[#009639]',
+      bgColor: 'bg-gradient-to-br from-[#E8F8F5] to-[#C8E6C9]',
       metrics: ['Utilisateurs actifs', 'Sessions', 'Temps moyen', 'Taux d\'engagement']
     },
     {
@@ -31,7 +31,7 @@ export default function Reports() {
       title: 'Rapport Documents',
       description: 'Analyse des documents téléversés et traités',
       icon: FileText,
-      color: 'text-[#36C98E]',
+      color: 'text-[#009639]',
       bgColor: 'bg-gradient-to-br from-[#E8F8F5] to-[#C8E6C9]',
       metrics: ['Documents traités', 'Taille totale', 'Formats', 'Taux de réussite']
     },
@@ -70,10 +70,10 @@ export default function Reports() {
         subtitle="Générez et téléchargez des rapports détaillés sur votre plateforme"
       />
 
-      <div className="pl-20 pr-4 sm:pl-6 sm:pr-6 lg:pl-8 lg:pr-8 py-6 lg:py-8 space-y-6 bg-[#F9FAFB] min-h-screen max-w-[1920px] mx-auto">
+      <div className="pl-20 pr-4 sm:pl-6 sm:pr-6 lg:pl-8 lg:pr-8 py-6 lg:py-8 space-y-6 bg-white min-h-screen max-w-[1920px] mx-auto">
         <div className="bg-white rounded-xl shadow-lg border border-[#E5E7EB] p-6">
           <h2 className="text-xl font-bold text-[#1A1F2C] mb-6 flex items-center gap-2">
-            <Filter className="w-6 h-6 text-[#3BA3F2]" />
+            <Filter className="w-6 h-6 text-[#009639]" />
             Options d'Export
           </h2>
 
@@ -85,7 +85,7 @@ export default function Reports() {
               <select
                 value={selectedPeriod}
                 onChange={(e) => setSelectedPeriod(e.target.value)}
-                className="w-full px-4 py-3 border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#3BA3F2] bg-white"
+                className="w-full px-4 py-3 border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#009639] bg-white"
               >
                 <option value="week">Cette semaine</option>
                 <option value="month">Ce mois</option>
@@ -102,7 +102,7 @@ export default function Reports() {
               <select
                 value={selectedFormat}
                 onChange={(e) => setSelectedFormat(e.target.value)}
-                className="w-full px-4 py-3 border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#3BA3F2] bg-white"
+                className="w-full px-4 py-3 border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#009639] bg-white"
               >
                 <option value="pdf">PDF</option>
                 <option value="excel">Excel (XLSX)</option>
@@ -114,7 +114,7 @@ export default function Reports() {
             <div className="flex items-end">
               <button
                 onClick={handleExportAll}
-                className="w-full px-4 py-3 bg-gradient-to-r from-[#3BA3F2] to-[#2B8FD9] text-white rounded-lg hover:from-[#2B8FD9] hover:to-[#1E7BC8] transition-all font-medium flex items-center justify-center gap-2"
+                className="w-full px-4 py-3 bg-gradient-to-r from-[#009639] to-[#007A2E] text-white rounded-lg hover:from-[#007A2E] hover:to-[#005A1F] transition-all font-medium flex items-center justify-center gap-2"
               >
                 <Download className="w-5 h-5" />
                 Exporter Tout
@@ -159,7 +159,7 @@ export default function Reports() {
 
                 <button
                   onClick={() => handleGenerateReport(report.id)}
-                  className="w-full px-4 py-3 bg-[#F9FAFB] hover:bg-[#E5E7EB] text-[#1A1F2C] rounded-lg transition-colors font-medium flex items-center justify-center gap-2"
+                  className="w-full px-4 py-3 bg-white hover:bg-[#E5E7EB] text-[#1A1F2C] rounded-lg transition-colors font-medium flex items-center justify-center gap-2"
                 >
                   <Download className="w-5 h-5" />
                   Générer ce Rapport
@@ -169,7 +169,7 @@ export default function Reports() {
           ))}
         </div>
 
-        <div className="bg-gradient-to-br from-[#3BA3F2] to-[#2B8FD9] rounded-xl shadow-lg p-8 text-white">
+        <div className="bg-gradient-to-br from-[#009639] to-[#007A2E] rounded-xl shadow-lg p-8 text-white">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
             <div className="space-y-3">
               <h3 className="text-2xl font-bold flex items-center gap-2">
@@ -188,7 +188,7 @@ export default function Reports() {
 
         <div className="bg-white rounded-xl shadow-lg border border-[#E5E7EB] p-6">
           <h2 className="text-xl font-bold text-[#1A1F2C] mb-4 flex items-center gap-2">
-            <Calendar className="w-6 h-6 text-[#3BA3F2]" />
+            <Calendar className="w-6 h-6 text-[#009639]" />
             Historique des Exports
           </h2>
           <div className="space-y-3">
@@ -199,18 +199,18 @@ export default function Reports() {
             ].map((file, index) => (
               <div
                 key={index}
-                className="flex items-center justify-between p-4 border border-[#E5E7EB] rounded-lg hover:bg-[#F9FAFB] transition-colors"
+                className="flex items-center justify-between p-4 border border-[#E5E7EB] rounded-lg hover:bg-white transition-colors"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-gradient-to-br from-[#E3F2FD] to-[#BBDEFB] rounded-lg flex items-center justify-center">
-                    <FileText className="w-5 h-5 text-[#3BA3F2]" />
+                  <div className="w-10 h-10 bg-gradient-to-br from-[#E8F8F5] to-[#C8E6C9] rounded-lg flex items-center justify-center">
+                    <FileText className="w-5 h-5 text-[#009639]" />
                   </div>
                   <div>
                     <p className="font-medium text-[#1A1F2C]">{file.name}</p>
                     <p className="text-xs text-[#6B7280]">{file.date} • {file.size}</p>
                   </div>
                 </div>
-                <button className="p-2 text-[#3BA3F2] hover:bg-[#E3F2FD] rounded-lg transition-colors">
+                <button className="p-2 text-[#009639] hover:bg-[#E8F8F5] rounded-lg transition-colors">
                   <Download className="w-5 h-5" />
                 </button>
               </div>

@@ -41,18 +41,18 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0F1E3A] via-[#1E3A8A] to-[#0F1E3A] flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
+    <div className="min-h-screen bg-white flex items-center justify-center p-4">
+      <div className="w-full max-w-lg">
         <div className="text-center mb-8">
           <div className="flex justify-center mb-4">
-            <OCPIndustrieLogo size="lg" showText={false} />
+            <OCPIndustrieLogo size="sm" showText={false} />
           </div>
-          <h1 className="text-3xl font-bold text-white mb-2">OCP Smart Industrie</h1>
-          <p className="text-white/70">Créez votre compte</p>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">OCP Smart Industrie</h1>
+          <p className="text-gray-600">Créez votre compte</p>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-2xl p-8">
-          <h2 className="text-2xl font-bold text-[#1A1A1C] mb-6">Inscription</h2>
+        <div className="bg-white rounded-2xl shadow-xl border border-gray-200 p-8">
+          <h2 className="text-2xl font-bold text-gray-900 mb-6">Inscription</h2>
 
           <form onSubmit={handleSubmit} className="space-y-6">
             {error && (
@@ -62,7 +62,7 @@ export default function Register() {
             )}
 
             <div>
-              <label className="block text-sm font-medium text-[#1A1A1C] mb-2">
+              <label className="block text-sm font-medium text-gray-900 mb-2">
                 Nom complet
               </label>
               <div className="relative">
@@ -71,7 +71,7 @@ export default function Register() {
                   type="text"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#009639] text-slate-900"
                   placeholder="Jean Dupont"
                   required
                 />
@@ -79,7 +79,7 @@ export default function Register() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[#1A1A1C] mb-2">
+              <label className="block text-sm font-medium text-gray-900 mb-2">
                 Email
               </label>
               <div className="relative">
@@ -88,7 +88,7 @@ export default function Register() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#009639] text-slate-900"
                   placeholder="votre@email.com"
                   required
                 />
@@ -96,7 +96,7 @@ export default function Register() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[#1A1A1C] mb-2">
+              <label className="block text-sm font-medium text-gray-900 mb-2">
                 Mot de passe
               </label>
               <div className="relative">
@@ -105,7 +105,7 @@ export default function Register() {
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#009639] text-slate-900"
                   placeholder="••••••••"
                   required
                 />
@@ -113,7 +113,7 @@ export default function Register() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[#1A1A1C] mb-2">
+              <label className="block text-sm font-medium text-gray-900 mb-2">
                 Confirmer le mot de passe
               </label>
               <div className="relative">
@@ -122,7 +122,7 @@ export default function Register() {
                   type="password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#009639] text-slate-900"
                   placeholder="••••••••"
                   required
                 />
@@ -132,7 +132,7 @@ export default function Register() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-gradient-to-r from-[#0F1E3A] to-[#2563EB] text-white py-3 rounded-xl font-semibold hover:from-[#1E3A8A] hover:to-[#4F8CF5] transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+              className="w-full bg-[#009639] text-white py-3 rounded-xl font-semibold hover:bg-[#007A2E] transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
             >
               {loading ? (
                 <>
@@ -145,11 +145,11 @@ export default function Register() {
             </button>
           </form>
 
-          <p className="mt-8 text-center text-sm text-slate-600">
+          <p className="mt-8 text-center text-sm text-gray-600">
             Vous avez déjà un compte ?{' '}
             <Link
               to="/login"
-              className="text-[#2563EB] hover:text-[#1E3A8A] font-semibold"
+              className="text-[#009639] hover:text-[#007A2E] font-semibold"
             >
               Se connecter
             </Link>

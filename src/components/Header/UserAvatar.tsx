@@ -26,7 +26,7 @@ export default function UserAvatar({ name = 'User', avatarUrl, size = 'md', clas
 
   return (
     <div
-      className={`${sizes[size]} rounded-full bg-gradient-to-br from-[#2EAF7B] to-[#3BA3F2] flex items-center justify-center shadow-md ${className}`}
+      className={`${sizes[size]} rounded-full bg-gradient-to-br from-[#007A2E] to-[#009639] flex items-center justify-center shadow-md ${className}`}
     >
       <span className="text-white font-semibold">{initial}</span>
     </div>

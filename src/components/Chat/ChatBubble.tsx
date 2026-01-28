@@ -15,24 +15,26 @@ interface ParsedResponse {
   Prevention?: string;
 }
 
-function tryParseJSON(text: string): ParsedResponse | null {
+function tryParseJSON(text: string): any {
+  if (!text) return null;
+
   try {
-    // Nettoyer le texte
     let cleanText = text.trim();
 
-    // Si le texte commence par { et contient des champs JSON, essayer de le parser
-    if (cleanText.includes('"Probleme"') || cleanText.includes('"Solution"') || cleanText.includes('"Cause_probable"')) {
-      // Trouver le début et la fin du JSON
-      const startIndex = cleanText.indexOf('{');
-      const lastIndex = cleanText.lastIndexOf('}');
+    // Chercher un objet JSON dans le texte
+    const startIndex = cleanText.indexOf('{');
+    const lastIndex = cleanText.lastIndexOf('}');
 
-      if (startIndex !== -1 && lastIndex !== -1) {
-        cleanText = cleanText.substring(startIndex, lastIndex + 1);
-      }
+    if (startIndex !== -1 && lastIndex !== -1 && startIndex < lastIndex) {
+      cleanText = cleanText.substring(startIndex, lastIndex + 1);
 
-      const parsed = JSON.parse(cleanText);
-      if (parsed && typeof parsed === 'object' && (parsed.Probleme || parsed.Solution)) {
-        return parsed;
+      try {
+        const parsed = JSON.parse(cleanText);
+        if (parsed && typeof parsed === 'object') {
+          return parsed;
+        }
+      } catch {
+        // Si le parsing échoue, retourner null
       }
     }
   } catch (error) {
@@ -41,55 +43,95 @@ function tryParseJSON(text: string): ParsedResponse | null {
   return null;
 }
 
-function FormattedResponse({ data }: { data: ParsedResponse }) {
+function renderValue(value: any): string {
+  if (typeof value === 'string') return value;
+  if (typeof value === 'number') return String(value);
+  if (typeof value === 'boolean') return String(value);
+  if (value === null || value === undefined) return '';
+  if (typeof value === 'object') {
+    try {
+      return JSON.stringify(value, null, 2);
+    } catch {
+      return String(value);
+    }
+  }
+  return String(value);
+}
+
+function FormattedResponse({ data }: { data: any }) {
+  if (!data || typeof data !== 'object') return null;
+
+  const iconMap: { [key: string]: any } = {
+    'Probleme': AlertCircle,
+    'Problème': AlertCircle,
+    'probleme': AlertCircle,
+    'Symptome': AlertCircle,
+    'Symptôme': AlertCircle,
+    'Cause': Lightbulb,
+    'Cause_probable': Lightbulb,
+    'Causes': Lightbulb,
+    'cause': Lightbulb,
+    'Solution': Wrench,
+    'Solutions': Wrench,
+    'solution': Wrench,
+    'Prevention': Shield,
+    'Prévention': Shield,
+    'prevention': Shield
+  };
+
+  const colorMap: { [key: string]: string } = {
+    'Probleme': 'red',
+    'Problème': 'red',
+    'probleme': 'red',
+    'Symptome': 'red',
+    'Symptôme': 'red',
+    'Cause': 'orange',
+    'Cause_probable': 'orange',
+    'Causes': 'orange',
+    'cause': 'orange',
+    'Solution': 'blue',
+    'Solutions': 'blue',
+    'solution': 'blue',
+    'Prevention': 'green',
+    'Prévention': 'green',
+    'prevention': 'green'
+  };
+
   return (
     <div className="space-y-4">
-      {data.Probleme && (
-        <div className="space-y-2">
-          <div className="flex items-center gap-2 text-red-600">
-            <AlertCircle className="w-5 h-5" />
-            <h3 className="font-semibold text-base">Problème identifié</h3>
-          </div>
-          <p className="text-sm text-[#1A1F2C] pl-7">{data.Probleme}</p>
-        </div>
-      )}
+      {Object.entries(data).map(([key, value]) => {
+        if (!value) return null;
 
-      {data.Cause_probable && (
-        <div className="space-y-2">
-          <div className="flex items-center gap-2 text-orange-600">
-            <Lightbulb className="w-5 h-5" />
-            <h3 className="font-semibold text-base">Cause probable</h3>
-          </div>
-          <p className="text-sm text-[#1A1F2C] pl-7">{data.Cause_probable}</p>
-        </div>
-      )}
+        const Icon = iconMap[key] || Wrench;
+        const color = colorMap[key] || 'blue';
+        const colorClasses = {
+          red: 'text-red-600',
+          orange: 'text-orange-600',
+          blue: 'text-green-600',
+          green: 'text-green-600'
+        };
 
-      {data.Solution && Array.isArray(data.Solution) && data.Solution.length > 0 && (
-        <div className="space-y-2">
-          <div className="flex items-center gap-2 text-blue-600">
-            <Wrench className="w-5 h-5" />
-            <h3 className="font-semibold text-base">Solution recommandée</h3>
+        return (
+          <div key={key} className="space-y-2">
+            <div className={`flex items-center gap-2 ${colorClasses[color as keyof typeof colorClasses]}`}>
+              <Icon className="w-5 h-5" />
+              <h3 className="font-semibold text-base">{key}</h3>
+            </div>
+            {Array.isArray(value) ? (
+              <ol className="space-y-2 pl-7">
+                {value.map((item, index) => (
+                  <li key={index} className="text-sm text-[#1A1F2C] flex gap-2">
+                    <span className={`font-semibold ${colorClasses[color as keyof typeof colorClasses]} flex-shrink-0`}>{index + 1}.</span>
+                    <span>{renderValue(item)}</span>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <p className="text-sm text-[#1A1F2C] pl-7 whitespace-pre-wrap">{renderValue(value)}</p>
+            )}
           </div>
-          <ol className="space-y-2 pl-7">
-            {data.Solution.map((step, index) => (
-              <li key={index} className="text-sm text-[#1A1F2C] flex gap-2">
-                <span className="font-semibold text-blue-600 flex-shrink-0">{index + 1}.</span>
-                <span>{step}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      )}
-
-      {data.Prevention && (
-        <div className="space-y-2">
-          <div className="flex items-center gap-2 text-green-600">
-            <Shield className="w-5 h-5" />
-            <h3 className="font-semibold text-base">Prévention</h3>
-          </div>
-          <p className="text-sm text-[#1A1F2C] pl-7">{data.Prevention}</p>
-        </div>
-      )}
+        );
+      })}
     </div>
   );
 }
@@ -107,7 +149,7 @@ function FormattedText({ text }: { text: string }) {
           <ol key={`list-${index}`} className="space-y-2 ml-4">
             {currentList.map((item, i) => (
               <li key={i} className="text-sm text-[#1A1F2C] flex gap-2">
-                <span className="font-semibold text-blue-600 flex-shrink-0">{i + 1}.</span>
+                <span className="font-semibold text-green-600 flex-shrink-0">{i + 1}.</span>
                 <span>{item}</span>
               </li>
             ))}
@@ -118,7 +160,7 @@ function FormattedText({ text }: { text: string }) {
           <ul key={`list-${index}`} className="space-y-2 ml-4">
             {currentList.map((item, i) => (
               <li key={i} className="text-sm text-[#1A1F2C] flex gap-2">
-                <span className="text-blue-600 flex-shrink-0">•</span>
+                <span className="text-green-600 flex-shrink-0">•</span>
                 <span>{item}</span>
               </li>
             ))}
@@ -194,7 +236,7 @@ function FormattedText({ text }: { text: string }) {
         colorClass = 'text-orange-600';
       } else if (title.toLowerCase().includes('solution') || title.toLowerCase().includes('comment')) {
         icon = <Wrench className="w-5 h-5" />;
-        colorClass = 'text-blue-600';
+        colorClass = 'text-green-600';
       } else if (title.toLowerCase().includes('prévention') || title.toLowerCase().includes('prevention') || title.toLowerCase().includes('prévenir')) {
         icon = <Shield className="w-5 h-5" />;
         colorClass = 'text-green-600';
@@ -226,7 +268,7 @@ function FormattedText({ text }: { text: string }) {
         colorClass = 'text-orange-600';
       } else if (title.toLowerCase().includes('solution') || title.toLowerCase().includes('comment')) {
         icon = <Wrench className="w-5 h-5" />;
-        colorClass = 'text-blue-600';
+        colorClass = 'text-green-600';
       } else if (title.toLowerCase().includes('prévention') || title.toLowerCase().includes('prevention') || title.toLowerCase().includes('prévenir')) {
         icon = <Shield className="w-5 h-5" />;
         colorClass = 'text-green-600';
@@ -249,10 +291,10 @@ function FormattedText({ text }: { text: string }) {
       const restPart = bulletBoldMatch[2].trim();
 
       // Choisir une couleur selon le mot-clé
-      let labelColor = 'text-[#3BA3F2]'; // Bleu par défaut
+      let labelColor = 'text-[#009639]'; // Bleu par défaut
 
       if (boldPart.toLowerCase().includes('mode') || boldPart.toLowerCase().includes('fonction')) {
-        labelColor = 'text-[#3BA3F2]'; // Bleu
+        labelColor = 'text-[#009639]'; // Bleu
       } else if (boldPart.toLowerCase().includes('position') || boldPart.toLowerCase().includes('utilisation')) {
         labelColor = 'text-[#8B5CF6]'; // Violet
       } else if (boldPart.toLowerCase().includes('niveau') || boldPart.toLowerCase().includes('sonore') || boldPart.toLowerCase().includes('sound')) {
@@ -286,7 +328,7 @@ function FormattedText({ text }: { text: string }) {
 
       elements.push(
         <div key={`numbered-item-${index}`} className="flex gap-3 text-sm mt-3">
-          <span className="font-bold text-blue-600 flex-shrink-0 text-base">{number}.</span>
+          <span className="font-bold text-green-600 flex-shrink-0 text-base">{number}.</span>
           <div className="flex-1">
             <span className="font-bold text-[#1A1F2C]">{title}</span>
             <span className="text-[#1A1F2C]"> : </span>
@@ -333,7 +375,7 @@ function FormattedText({ text }: { text: string }) {
             const partLower = part.toLowerCase();
 
             if (partLower.includes('mode') || partLower.includes('fonction')) {
-              colorClass = 'text-[#3BA3F2]';
+              colorClass = 'text-[#009639]';
             } else if (partLower.includes('position') || partLower.includes('utilisation')) {
               colorClass = 'text-[#8B5CF6]';
             } else if (partLower.includes('niveau') || partLower.includes('sonore')) {
@@ -367,19 +409,21 @@ export default function ChatBubble({ role, content, timestamp, attachments = [] 
   const [selectedImage, setSelectedImage] = useState<{ url: string; name: string } | null>(null);
   const isUser = role === 'user';
 
-  if ((!content || content.trim() === '') && (!attachments || attachments.length === 0)) {
-    console.warn('ChatBubble: Empty message received', { role, timestamp });
+  const safeContent = content || '';
+  const safeAttachments = Array.isArray(attachments) ? attachments : [];
+
+  if (safeContent.trim() === '' && safeAttachments.length === 0) {
     return null;
   }
 
-  const parsedData = !isUser && content ? tryParseJSON(content) : null;
-  const hasStructuredContent = !isUser && (parsedData || (content && (content.includes('**') || content.includes('\n-') || content.match(/\d+\.\s/))));
+  const parsedData = !isUser && safeContent ? tryParseJSON(safeContent) : null;
+  const hasStructuredContent = !isUser && (parsedData || (safeContent && (safeContent.includes('**') || safeContent.includes('\n-') || safeContent.match(/\d+\.\s/))));
 
   return (
     <>
       <div className={`flex gap-3 ${isUser ? 'flex-row-reverse' : 'flex-row'} items-start`}>
         <div className={`w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 shadow-sm ${
-          isUser ? 'bg-gradient-to-br from-[#3BA3F2] to-[#2B8FD9]' : 'bg-[#F3F4F6]'
+          isUser ? 'bg-gradient-to-br from-[#009639] to-[#007A2E]' : 'bg-[#F3F4F6]'
         }`}>
           {isUser ? (
             <User className="w-5 h-5 text-white" />
@@ -391,21 +435,46 @@ export default function ChatBubble({ role, content, timestamp, attachments = [] 
         <div className={`flex flex-col gap-1.5 ${hasStructuredContent ? 'max-w-[calc(100vw-6rem)] lg:max-w-4xl' : 'max-w-[calc(100vw-6rem)] lg:max-w-2xl'} ${isUser ? 'items-end' : 'items-start'}`}>
           <div className={`px-4 py-3 rounded-2xl shadow-sm break-words ${
             isUser
-              ? 'bg-gradient-to-br from-[#3BA3F2] to-[#2B8FD9] text-white'
+              ? 'bg-gradient-to-br from-[#009639] to-[#007A2E] text-white'
               : 'bg-white text-[#1A1F2C] border border-[#E5E7EB]'
           } ${hasStructuredContent ? 'px-6 py-5' : ''}`}>
-            {attachments.length > 0 && (
-              <div className="flex flex-col gap-2 mb-2">
-                {attachments.map((attachment, index) => (
+            {safeAttachments.length > 0 && (
+              <div className="flex flex-col gap-3 mb-3">
+                {safeAttachments.map((attachment, index) => (
                   <div key={index}>
                     {attachment.type.startsWith('image/') ? (
-                      <button
-                        onClick={() => setSelectedImage({ url: attachment.url, name: attachment.name })}
-                        className="flex items-center gap-2 text-sm hover:opacity-80 transition-opacity"
-                      >
-                        <ImageIcon className={`w-4 h-4 ${isUser ? 'text-white' : 'text-[#3BA3F2]'}`} />
-                        <span className={isUser ? 'text-white' : 'text-[#1A1F2C]'}>{attachment.name}</span>
-                      </button>
+                      <div className="flex flex-col gap-2">
+                        <div className="flex items-center gap-2 text-xs">
+                          <ImageIcon className={`w-3.5 h-3.5 ${isUser ? 'text-white/80' : 'text-[#009639]'}`} />
+                          <span className={`${isUser ? 'text-white/80' : 'text-[#6B7280]'}`}>{attachment.name}</span>
+                        </div>
+                        <button
+                          onClick={() => setSelectedImage({ url: attachment.url, name: attachment.name })}
+                          className="relative group rounded-lg overflow-hidden transition-all"
+                        >
+                          <img
+                            src={attachment.url}
+                            alt={attachment.name}
+                            className="max-w-full max-h-64 w-auto h-auto object-contain rounded-lg"
+                            onError={(e) => {
+                              console.error('Error loading image:', attachment.url);
+                              const target = e.target as HTMLImageElement;
+                              target.style.display = 'none';
+                              const parent = target.parentElement;
+                              if (parent) {
+                                parent.innerHTML = `<div class="flex items-center gap-2 p-3 text-sm text-red-500"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><span>Erreur de chargement</span></div>`;
+                              }
+                            }}
+                          />
+                          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors flex items-center justify-center">
+                            <div className="opacity-0 group-hover:opacity-100 transition-opacity bg-black/60 rounded-full p-2">
+                              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+                              </svg>
+                            </div>
+                          </div>
+                        </button>
+                      </div>
                     ) : (
                       <div className="flex items-center gap-2 text-sm">
                         <span>{attachment.name}</span>
@@ -415,13 +484,13 @@ export default function ChatBubble({ role, content, timestamp, attachments = [] 
                 ))}
               </div>
             )}
-            {content && content.trim() && (
+            {safeContent.trim() && (
               parsedData ? (
                 <FormattedResponse data={parsedData} />
               ) : isUser ? (
-                <p className="text-sm leading-relaxed whitespace-pre-wrap">{content}</p>
+                <p className="text-sm leading-relaxed whitespace-pre-wrap">{safeContent}</p>
               ) : (
-                <FormattedText text={content} />
+                <FormattedText text={safeContent} />
               )
             )}
           </div>

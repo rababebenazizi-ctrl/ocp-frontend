@@ -38,8 +38,28 @@ export default function ResetPassword() {
     e.preventDefault();
     setError('');
 
-    if (password.length < 6) {
-      setError('Le mot de passe doit contenir au moins 6 caractères');
+    if (!password.trim() || !confirmPassword.trim()) {
+      setError('Veuillez remplir tous les champs');
+      return;
+    }
+
+    if (password.length < 8) {
+      setError('Le mot de passe doit contenir au moins 8 caractères');
+      return;
+    }
+
+    if (!/[A-Z]/.test(password)) {
+      setError('Le mot de passe doit contenir au moins une majuscule');
+      return;
+    }
+
+    if (!/[a-z]/.test(password)) {
+      setError('Le mot de passe doit contenir au moins une minuscule');
+      return;
+    }
+
+    if (!/[0-9]/.test(password)) {
+      setError('Le mot de passe doit contenir au moins un chiffre');
       return;
     }
 
@@ -50,26 +70,31 @@ export default function ResetPassword() {
 
     setLoading(true);
 
-    const { error } = await updatePassword(password);
+    try {
+      const { error } = await updatePassword(password);
 
-    if (error) {
-      setError('Une erreur est survenue. Veuillez réessayer.');
+      if (error) {
+        setError(error.message || 'Une erreur est survenue. Veuillez réessayer.');
+        setLoading(false);
+      } else {
+        setSuccess(true);
+        setLoading(false);
+        setTimeout(() => {
+          navigate('/login');
+        }, 3000);
+      }
+    } catch (err) {
+      setError('Une erreur inattendue est survenue');
       setLoading(false);
-    } else {
-      setSuccess(true);
-      setLoading(false);
-      setTimeout(() => {
-        navigate('/login');
-      }, 3000);
     }
   };
 
   if (isValidToken === null) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#1E2E4A] via-[#274569] to-[#1E2E4A] flex items-center justify-center p-4">
+      <div className="min-h-screen bg-white flex items-center justify-center p-4">
         <div className="text-center">
-          <Loader2 className="w-12 h-12 text-white animate-spin mx-auto mb-4" />
-          <p className="text-white/70">Vérification en cours...</p>
+          <Loader2 className="w-12 h-12 text-gray-900 animate-spin mx-auto mb-4" />
+          <p className="text-gray-900/70">Vérification en cours...</p>
         </div>
       </div>
     );
@@ -77,16 +102,16 @@ export default function ResetPassword() {
 
   if (isValidToken === false) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#1E2E4A] via-[#274569] to-[#1E2E4A] flex items-center justify-center p-4">
-        <div className="w-full max-w-md">
+      <div className="min-h-screen bg-white flex items-center justify-center p-4">
+        <div className="w-full max-w-lg">
           <div className="text-center mb-8">
             <div className="flex justify-center mb-4">
               <OCPIndustrieLogo size="lg" showText={false} />
             </div>
-            <h1 className="text-3xl font-bold text-white mb-2">OCP Smart Industrie</h1>
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">OCP Smart Industrie</h1>
           </div>
 
-          <div className="bg-white rounded-xl sm:rounded-2xl shadow-2xl p-6 sm:p-8 text-center">
+          <div className="bg-white rounded-xl sm:rounded-2xl shadow-xl border border-gray-200 p-6 sm:p-8 text-center">
             <div className="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-4">
               <AlertCircle className="w-8 h-8 text-red-500" />
             </div>
@@ -96,7 +121,7 @@ export default function ResetPassword() {
             </p>
             <button
               onClick={() => navigate('/forgot-password')}
-              className="w-full bg-gradient-to-r from-[#36C98E] to-[#3BA3F2] text-white py-3 rounded-xl font-semibold hover:from-[#2EAF7B] hover:to-[#2389D9] transition-all shadow-md"
+              className="w-full bg-[#009639] text-gray-900 py-3 rounded-xl font-semibold hover:bg-[#007A2E] transition-all shadow-md"
             >
               Demander un nouveau lien
             </button>
@@ -107,23 +132,23 @@ export default function ResetPassword() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#1E2E4A] via-[#274569] to-[#1E2E4A] flex items-center justify-center p-4">
+    <div className="min-h-screen bg-white flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <div className="flex justify-center mb-4">
             <OCPIndustrieLogo size="lg" showText={false} />
           </div>
-          <h1 className="text-3xl font-bold text-white mb-2">OCP Smart Industrie</h1>
-          <p className="text-white/70">Créez un nouveau mot de passe</p>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">OCP Smart Industrie</h1>
+          <p className="text-gray-900/70">Créez un nouveau mot de passe</p>
         </div>
 
-        <div className="bg-white rounded-xl sm:rounded-2xl shadow-2xl p-6 sm:p-8">
+        <div className="bg-white rounded-xl sm:rounded-2xl shadow-xl border border-gray-200 p-6 sm:p-8">
           {!success ? (
             <>
               <div className="mb-6">
                 <h2 className="text-xl sm:text-2xl font-bold text-[#1A1F2C] mb-2">Nouveau mot de passe</h2>
                 <p className="text-sm text-[#6B7280]">
-                  Choisissez un mot de passe sécurisé avec au moins 6 caractères.
+                  Choisissez un mot de passe sécurisé avec au moins 8 caractères.
                 </p>
               </div>
 
@@ -143,12 +168,31 @@ export default function ResetPassword() {
                     <input
                       type="password"
                       value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      className="w-full pl-10 pr-4 py-3 border border-[#E5E7EB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#36C98E]"
+                      onChange={(e) => {
+                        setPassword(e.target.value);
+                        setError('');
+                      }}
+                      className="w-full pl-10 pr-4 py-3 border border-[#E5E7EB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#009639]"
                       placeholder="••••••••"
                       required
                     />
                   </div>
+                  {password && (
+                    <div className="mt-2 space-y-1 bg-slate-50 p-3 rounded-lg">
+                      <p className={`text-xs ${password.length >= 8 ? 'text-green-600' : 'text-slate-500'}`}>
+                        {password.length >= 8 ? '✓' : '○'} Au moins 8 caractères
+                      </p>
+                      <p className={`text-xs ${/[A-Z]/.test(password) ? 'text-green-600' : 'text-slate-500'}`}>
+                        {/[A-Z]/.test(password) ? '✓' : '○'} Une lettre majuscule
+                      </p>
+                      <p className={`text-xs ${/[a-z]/.test(password) ? 'text-green-600' : 'text-slate-500'}`}>
+                        {/[a-z]/.test(password) ? '✓' : '○'} Une lettre minuscule
+                      </p>
+                      <p className={`text-xs ${/[0-9]/.test(password) ? 'text-green-600' : 'text-slate-500'}`}>
+                        {/[0-9]/.test(password) ? '✓' : '○'} Un chiffre
+                      </p>
+                    </div>
+                  )}
                 </div>
 
                 <div>
@@ -160,18 +204,27 @@ export default function ResetPassword() {
                     <input
                       type="password"
                       value={confirmPassword}
-                      onChange={(e) => setConfirmPassword(e.target.value)}
-                      className="w-full pl-10 pr-4 py-3 border border-[#E5E7EB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#36C98E]"
+                      onChange={(e) => {
+                        setConfirmPassword(e.target.value);
+                        setError('');
+                      }}
+                      className="w-full pl-10 pr-4 py-3 border border-[#E5E7EB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#009639]"
                       placeholder="••••••••"
                       required
                     />
                   </div>
+                  {confirmPassword && confirmPassword !== password && (
+                    <p className="mt-1 text-xs text-red-600">Les mots de passe ne correspondent pas</p>
+                  )}
+                  {confirmPassword && confirmPassword === password && password && (
+                    <p className="mt-1 text-xs text-green-600">✓ Les mots de passe correspondent</p>
+                  )}
                 </div>
 
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-gradient-to-r from-[#36C98E] to-[#3BA3F2] text-white py-3 rounded-xl font-semibold hover:from-[#2EAF7B] hover:to-[#2389D9] transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+                  className="w-full bg-[#009639] text-gray-900 py-3 rounded-xl font-semibold hover:bg-[#007A2E] transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
                 >
                   {loading ? (
                     <>
@@ -187,13 +240,13 @@ export default function ResetPassword() {
           ) : (
             <div className="text-center py-6">
               <div className="w-16 h-16 bg-gradient-to-br from-[#E8F8F5] to-[#C8E6C9] rounded-full flex items-center justify-center mx-auto mb-4">
-                <CheckCircle2 className="w-8 h-8 text-[#36C98E]" />
+                <CheckCircle2 className="w-8 h-8 text-[#009639]" />
               </div>
               <h2 className="text-xl sm:text-2xl font-bold text-[#1A1F2C] mb-3">Mot de passe réinitialisé !</h2>
               <p className="text-sm text-[#6B7280] mb-6">
                 Votre mot de passe a été mis à jour avec succès. Vous allez être redirigé vers la page de connexion.
               </p>
-              <div className="flex items-center justify-center gap-2 text-[#36C98E]">
+              <div className="flex items-center justify-center gap-2 text-[#009639]">
                 <Loader2 className="w-4 h-4 animate-spin" />
                 <span className="text-sm">Redirection en cours...</span>
               </div>

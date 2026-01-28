@@ -58,13 +58,13 @@ export default function NotificationCenter() {
   const getIcon = (type: string) => {
     switch (type) {
       case 'success':
-        return <CheckCircle className="w-5 h-5 text-[#36C98E]" />;
+        return <CheckCircle className="w-5 h-5 text-[#009639]" />;
       case 'error':
         return <XCircle className="w-5 h-5 text-red-500" />;
       case 'warning':
         return <AlertCircle className="w-5 h-5 text-orange-500" />;
       case 'info':
-        return <Info className="w-5 h-5 text-[#3BA3F2]" />;
+        return <Info className="w-5 h-5 text-[#009639]" />;
       default:
         return <Bell className="w-5 h-5" />;
     }
@@ -79,7 +79,7 @@ export default function NotificationCenter() {
       case 'warning':
         return 'bg-orange-50 border-orange-200';
       case 'info':
-        return 'bg-blue-50 border-blue-200';
+        return 'bg-green-50 border-green-200';
       default:
         return 'bg-gray-50 border-gray-200';
     }
@@ -126,7 +126,7 @@ export default function NotificationCenter() {
                 {unreadCount > 0 && (
                   <button
                     onClick={markAllAsRead}
-                    className="text-xs text-[#3BA3F2] hover:text-[#2B8FD9] font-medium"
+                    className="text-xs text-[#009639] hover:text-[#007A2E] font-medium"
                   >
                     Tout marquer comme lu
                   </button>
@@ -152,7 +152,7 @@ export default function NotificationCenter() {
                     <div
                       key={notification.id}
                       className={`p-4 hover:bg-[#F9FAFB] transition-colors ${
-                        !notification.read ? 'bg-blue-50/30' : ''
+                        !notification.read ? 'bg-green-50/30' : ''
                       }`}
                     >
                       <div className="flex gap-3">
@@ -167,7 +167,7 @@ export default function NotificationCenter() {
                             {!notification.read && (
                               <button
                                 onClick={() => markAsRead(notification.id)}
-                                className="text-[#3BA3F2] hover:text-[#2B8FD9] flex-shrink-0"
+                                className="text-[#009639] hover:text-[#007A2E] flex-shrink-0"
                                 title="Marquer comme lu"
                               >
                                 <Check className="w-4 h-4" />

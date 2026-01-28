@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import { Upload, File } from 'lucide-react';
+import { useLanguage } from '../../hooks/useLanguage';
 
 interface FileDropzoneProps {
   onFilesSelected: (files: File[]) => void;
@@ -9,6 +10,7 @@ interface FileDropzoneProps {
 
 export default function FileDropzone({ onFilesSelected, accept = '*', multiple = true }: FileDropzoneProps) {
   const [isDragging, setIsDragging] = useState(false);
+  const { t } = useLanguage();
 
   const handleDrag = useCallback((e: React.DragEvent) => {
     e.preventDefault();
@@ -55,21 +57,21 @@ export default function FileDropzone({ onFilesSelected, accept = '*', multiple =
       onDrop={handleDrop}
       className={`border-2 border-dashed rounded-2xl p-12 text-center transition-all ${
         isDragging
-          ? 'border-blue-600 bg-blue-50'
-          : 'border-slate-300 bg-slate-50 hover:border-blue-400 hover:bg-blue-50'
+          ? 'border-green-600 bg-green-50'
+          : 'border-slate-300 bg-slate-50 hover:border-green-400 hover:bg-green-50'
       }`}
     >
       <div className="flex flex-col items-center gap-4">
         {isDragging ? (
-          <File className="w-16 h-16 text-blue-600" />
+          <File className="w-16 h-16 text-green-600" />
         ) : (
           <Upload className="w-16 h-16 text-slate-400" />
         )}
         <div>
           <p className="text-lg font-semibold text-slate-800 mb-1">
-            {isDragging ? 'Drop files here' : 'Drag & drop files here'}
+            {isDragging ? t.docUploader.dropFilesHere : t.docUploader.dragDropHere}
           </p>
-          <p className="text-sm text-slate-600">or</p>
+          <p className="text-sm text-slate-600">{t.docUploader.or}</p>
         </div>
         <label className="cursor-pointer">
           <input
@@ -79,11 +81,11 @@ export default function FileDropzone({ onFilesSelected, accept = '*', multiple =
             multiple={multiple}
             className="hidden"
           />
-          <span className="inline-block px-6 py-3 bg-gradient-to-r from-blue-400 to-blue-600 text-white rounded-xl font-semibold hover:from-blue-500 hover:to-blue-700 transition-all shadow-md hover:shadow-lg">
-            Select Files
+          <span className="inline-block px-6 py-3 bg-gradient-to-r from-green-400 to-green-600 text-white rounded-xl font-semibold hover:from-green-500 hover:to-green-700 transition-all shadow-md hover:shadow-lg">
+            {t.docUploader.selectFiles}
           </span>
         </label>
-        <p className="text-xs text-slate-500">Supports PDF files</p>
+        <p className="text-xs text-slate-500">{t.docUploader.supportsPdf}</p>
       </div>
     </div>
   );

@@ -17,7 +17,7 @@ export default function StatCard({
   value,
   icon: Icon,
   trend,
-  color = 'text-[#3BA3F2]',
+  color = 'text-[#009639]',
   bgColor = 'bg-[#E8F4FD]'
 }: StatCardProps) {
   return (
@@ -27,7 +27,7 @@ export default function StatCard({
           <p className="text-sm font-medium text-[#6B7280] mb-2">{title}</p>
           <p className="text-3xl font-bold text-[#1A1F2C] mb-2">{value}</p>
           {trend && (
-            <div className={`flex items-center gap-1 text-sm font-medium ${trend.isPositive ? 'text-[#36C98E]' : 'text-[#EF4444]'}`}>
+            <div className={`flex items-center gap-1 text-sm font-medium ${trend.isPositive ? 'text-[#009639]' : 'text-[#EF4444]'}`}>
               <span>{trend.isPositive ? '↑' : '↓'}</span>
               <span>{Math.abs(trend.value)}%</span>
               <span className="text-[#6B7280] font-normal">vs mois dernier</span>

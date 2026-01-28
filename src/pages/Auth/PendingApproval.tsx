@@ -1,21 +1,40 @@
-import { Clock, LogOut } from 'lucide-react';
+import { useEffect } from 'react';
+import { Clock, LogOut, CheckCircle } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import { OCPIndustrieLogo } from '../../components/Logo/OCPIndustrieLogo';
 
 export default function PendingApproval() {
-  const { signOut, profile } = useAuth();
+  const { signOut, profile, refreshProfile } = useAuth();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    // Vérifier le statut toutes les 3 secondes
+    const interval = setInterval(async () => {
+      await refreshProfile();
+      if (profile?.access_status === 'approved') {
+        navigate('/', { replace: true });
+      }
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, [profile?.access_status, navigate, refreshProfile]);
+
+  const handleSignOut = async () => {
+    await signOut();
+  };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#1E2E4A] via-[#274569] to-[#1E2E4A] flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
+    <div className="min-h-screen bg-white flex items-center justify-center p-4">
+      <div className="w-full max-w-lg">
         <div className="text-center mb-8">
           <div className="flex justify-center mb-4">
-            <OCPIndustrieLogo size="lg" showText={false} />
+            <OCPIndustrieLogo size="sm" showText={false} />
           </div>
-          <h1 className="text-3xl font-bold text-white mb-2">OCP Smart Industrie</h1>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">OCP Smart Industrie</h1>
         </div>
 
-        <div className="bg-white rounded-xl sm:rounded-2xl shadow-2xl p-6 sm:p-8">
+        <div className="bg-white rounded-xl sm:rounded-2xl shadow-xl border border-gray-200 p-6 sm:p-8">
           <div className="text-center">
             <div className="w-16 h-16 bg-gradient-to-br from-[#FEF3C7] to-[#FDE68A] rounded-full flex items-center justify-center mx-auto mb-4">
               <Clock className="w-8 h-8 text-[#F59E0B]" />
@@ -41,7 +60,7 @@ export default function PendingApproval() {
             <div className="space-y-3 text-left mb-6">
               <div className="flex gap-3">
                 <div className="w-6 h-6 rounded-full bg-[#E8F8F5] flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <span className="text-[#36C98E] text-xs font-bold">1</span>
+                  <span className="text-[#009639] text-xs font-bold">1</span>
                 </div>
                 <div>
                   <p className="text-sm font-medium text-[#1A1F2C]">Demande reçue</p>
@@ -68,15 +87,18 @@ export default function PendingApproval() {
               </div>
             </div>
 
-            <div className="bg-[#EFF6FF] border border-[#DBEAFE] rounded-lg p-4 mb-6">
-              <p className="text-xs text-[#1E40AF]">
-                Vous recevrez un email dès que votre accès sera approuvé. Vous pourrez ensuite vous reconnecter.
-              </p>
+            <div className="bg-[#E8F8F5] border border-[#C8E6C9] rounded-lg p-4 mb-6">
+              <div className="flex items-start gap-2">
+                <CheckCircle className="w-4 h-4 text-[#009639] flex-shrink-0 mt-0.5" />
+                <p className="text-xs text-[#009639]">
+                  Dès que votre accès sera approuvé, vous serez automatiquement redirigé vers la plateforme.
+                </p>
+              </div>
             </div>
 
             <button
-              onClick={() => signOut()}
-              className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-[#1A1F2C] text-white rounded-xl font-semibold hover:bg-[#374151] transition-all shadow-md"
+              onClick={handleSignOut}
+              className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-[#1A1F2C] text-gray-900 rounded-xl font-semibold hover:bg-[#374151] transition-all shadow-md"
             >
               <LogOut className="w-4 h-4" />
               Se déconnecter

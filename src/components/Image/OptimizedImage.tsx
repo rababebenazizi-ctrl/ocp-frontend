@@ -47,7 +47,7 @@ export default function OptimizedImage({ src, alt, className = '', blurDataURL }
     <div className="relative w-full h-full">
       {isLoading && (
         <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#E8F8F5] to-[#C8E6C9] z-10">
-          <Loader2 className="w-12 h-12 text-[#36C98E] animate-spin" />
+          <Loader2 className="w-12 h-12 text-[#009639] animate-spin" />
         </div>
       )}
       <img

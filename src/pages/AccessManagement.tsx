@@ -99,7 +99,7 @@ export default function AccessManagement() {
     switch (status) {
       case 'approved':
         return (
-          <span className="inline-flex items-center gap-1 px-3 py-1 bg-[#E8F8F5] text-[#36C98E] rounded-full text-xs font-medium">
+          <span className="inline-flex items-center gap-1 px-3 py-1 bg-[#E8F8F5] text-[#009639] rounded-full text-xs font-medium">
             <CheckCircle className="w-3 h-3" />
             Approuvé
           </span>
@@ -168,7 +168,7 @@ export default function AccessManagement() {
             <div className="bg-white rounded-xl p-6 shadow-sm border border-[#E5E7EB]">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-lg bg-[#E8F8F5] flex items-center justify-center">
-                  <CheckCircle className="w-6 h-6 text-[#36C98E]" />
+                  <CheckCircle className="w-6 h-6 text-[#009639]" />
                 </div>
                 <div>
                   <p className="text-2xl font-bold text-[#1A1F2C]">{approvedCount}</p>
@@ -225,13 +225,13 @@ export default function AccessManagement() {
                       <tr key={request.id} className="hover:bg-[#F8F9FB] transition-colors">
                         <td className="px-6 py-4">
                           <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#36C98E] to-[#3BA3F2] flex items-center justify-center text-white font-semibold">
+                            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#009639] to-[#009639] flex items-center justify-center text-white font-semibold">
                               {request.full_name?.charAt(0).toUpperCase() || <Users className="w-5 h-5" />}
                             </div>
                             <div>
                               <p className="font-medium text-[#1A1F2C]">{request.full_name || 'Sans nom'}</p>
                               {request.is_admin && (
-                                <span className="inline-flex items-center gap-1 text-xs text-[#3BA3F2]">
+                                <span className="inline-flex items-center gap-1 text-xs text-[#009639]">
                                   <Shield className="w-3 h-3" />
                                   Admin
                                 </span>
@@ -263,7 +263,7 @@ export default function AccessManagement() {
                             disabled={processingId === request.id || request.id === profile?.id}
                             className={`text-xs px-3 py-1 rounded-lg font-medium transition-colors ${
                               request.is_admin
-                                ? 'bg-[#3BA3F2] text-white hover:bg-[#2389D9]'
+                                ? 'bg-[#009639] text-white hover:bg-[#007A2E]'
                                 : 'bg-[#E5E7EB] text-[#6B7280] hover:bg-[#D1D5DB]'
                             } disabled:opacity-50 disabled:cursor-not-allowed`}
                           >
@@ -277,7 +277,7 @@ export default function AccessManagement() {
                                 <button
                                   onClick={() => handleApprove(request.id)}
                                   disabled={processingId === request.id}
-                                  className="px-4 py-2 bg-[#36C98E] text-white rounded-lg text-sm font-medium hover:bg-[#2EAF7B] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                                  className="px-4 py-2 bg-[#009639] text-white rounded-lg text-sm font-medium hover:bg-[#007A2E] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
                                   Approuver
                                 </button>
@@ -294,7 +294,7 @@ export default function AccessManagement() {
                               <button
                                 onClick={() => handleApprove(request.id)}
                                 disabled={processingId === request.id}
-                                className="px-4 py-2 bg-[#36C98E] text-white rounded-lg text-sm font-medium hover:bg-[#2EAF7B] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                                className="px-4 py-2 bg-[#009639] text-white rounded-lg text-sm font-medium hover:bg-[#007A2E] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                               >
                                 Approuver
                               </button>

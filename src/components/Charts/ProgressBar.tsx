@@ -10,7 +10,7 @@ export default function ProgressBar({
   label,
   value,
   max,
-  color = 'bg-[#3BA3F2]',
+  color = 'bg-[#009639]',
   showPercentage = true
 }: ProgressBarProps) {
   const percentage = Math.round((value / max) * 100);
@@ -20,7 +20,7 @@ export default function ProgressBar({
       <div className="flex items-center justify-between">
         <span className="text-sm font-medium text-[#1A1F2C]">{label}</span>
         {showPercentage && (
-          <span className="text-sm font-bold text-[#3BA3F2]">{percentage}%</span>
+          <span className="text-sm font-bold text-[#009639]">{percentage}%</span>
         )}
       </div>
       <div className="relative w-full h-3 bg-[#F3F4F6] rounded-full overflow-hidden">

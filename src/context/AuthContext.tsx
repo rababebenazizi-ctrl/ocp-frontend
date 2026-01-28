@@ -84,7 +84,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setSession(session);
         setUser(session?.user ?? null);
         if (session?.user) {
-          const profileData = await fetchProfile(session.user.id);
+          let profileData = await fetchProfile(session.user.id);
+
+          if (!profileData) {
+            const { error: createError } = await supabase
+              .from('profiles')
+              .insert({
+                id: session.user.id,
+                email: session.user.email,
+                full_name: session.user.user_metadata?.full_name || session.user.email?.split('@')[0] || '',
+                access_status: 'approved',
+                access_requested_at: new Date().toISOString(),
+                access_approved_at: new Date().toISOString(),
+                access_approved_by: session.user.id,
+              });
+
+            if (!createError) {
+              profileData = await fetchProfile(session.user.id);
+            }
+          }
+
           setProfile(profileData);
           await startSession(session.user.id);
 
@@ -111,16 +130,38 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       (async () => {
         if (_event === 'SIGNED_OUT') {
-          await endSession();
           if (profileChannel) {
             supabase.removeChannel(profileChannel);
             profileChannel = null;
           }
+          setUser(null);
+          setProfile(null);
+          setSession(null);
+          setCurrentSessionId(null);
         }
         setSession(session);
         setUser(session?.user ?? null);
         if (session?.user) {
-          const profileData = await fetchProfile(session.user.id);
+          let profileData = await fetchProfile(session.user.id);
+
+          if (!profileData && _event === 'SIGNED_IN') {
+            const { error: createError } = await supabase
+              .from('profiles')
+              .insert({
+                id: session.user.id,
+                email: session.user.email,
+                full_name: session.user.user_metadata?.full_name || session.user.email?.split('@')[0] || '',
+                access_status: 'approved',
+                access_requested_at: new Date().toISOString(),
+                access_approved_at: new Date().toISOString(),
+                access_approved_by: session.user.id,
+              });
+
+            if (!createError) {
+              profileData = await fetchProfile(session.user.id);
+            }
+          }
+
           setProfile(profileData);
           if (_event === 'SIGNED_IN') {
             await startSession(session.user.id);
@@ -145,7 +186,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
               )
               .subscribe();
           }
-        } else {
+        } else if (_event !== 'SIGNED_OUT') {
           setProfile(null);
         }
       })();
@@ -156,7 +197,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (profileChannel) {
         supabase.removeChannel(profileChannel);
       }
-      endSession();
     };
   }, []);
 
@@ -172,21 +212,44 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         },
       });
 
-      if (error) return { error };
+      if (error) {
+        if (error.message.includes('User already registered')) {
+          return { error: new Error('Ce compte existe déjà. Veuillez vous connecter ou utiliser un autre email.') };
+        }
+        return { error };
+      }
 
       // Create profile manually if user was created
       if (data.user) {
-        const { error: profileError } = await supabase
-          .from('profiles')
-          .insert({
-            id: data.user.id,
-            email: data.user.email,
-            full_name: fullName,
-          });
+        // Wait a moment to ensure auth user is fully created
+        await new Promise(resolve => setTimeout(resolve, 500));
 
-        if (profileError) {
-          console.error('Error creating profile:', profileError);
-          return { error: new Error('Database error saving new user') };
+        // Check if profile already exists
+        const { data: existingProfile } = await supabase
+          .from('profiles')
+          .select('id')
+          .eq('id', data.user.id)
+          .maybeSingle();
+
+        // Only create if it doesn't exist
+        if (!existingProfile) {
+          const { error: profileError } = await supabase
+            .from('profiles')
+            .insert({
+              id: data.user.id,
+              email: data.user.email,
+              full_name: fullName,
+              access_status: 'approved',
+              access_requested_at: new Date().toISOString(),
+              access_approved_at: new Date().toISOString(),
+              access_approved_by: data.user.id,
+            });
+
+          if (profileError) {
+            console.error('Error creating profile:', profileError);
+            // Don't fail the signup if profile creation fails
+            // The profile can be created later
+          }
         }
       }
 
@@ -250,8 +313,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const signOut = async () => {
-    await endSession();
+    if (currentSessionId) {
+      try {
+        await supabase
+          .from('user_sessions')
+          .update({
+            session_end: new Date().toISOString(),
+          })
+          .eq('id', currentSessionId);
+      } catch (error) {
+        console.error('Error ending session:', error);
+      }
+      setCurrentSessionId(null);
+    }
+
     await supabase.auth.signOut();
+
+    setUser(null);
+    setProfile(null);
+    setSession(null);
   };
 
   const updateProfile = async (updates: Partial<Profile>) => {
@@ -277,12 +357,33 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const updatePassword = async (newPassword: string) => {
     try {
-      const { error } = await supabase.auth.updateUser({
+      const { data: { session } } = await supabase.auth.getSession();
+
+      if (!session) {
+        return { error: new Error('Aucune session active. Veuillez vous reconnecter.') };
+      }
+
+      const { data, error } = await supabase.auth.updateUser({
         password: newPassword,
       });
-      return { error };
+
+      if (error) {
+        if (error.message.includes('New password should be different')) {
+          return { error: new Error('Le nouveau mot de passe doit être différent de l\'ancien.') };
+        }
+        if (error.message.includes('Auth session missing')) {
+          return { error: new Error('Session expirée. Veuillez vous reconnecter.') };
+        }
+        return { error: new Error(`Erreur: ${error.message}`) };
+      }
+
+      if (!data.user) {
+        return { error: new Error('Erreur lors de la mise à jour du mot de passe.') };
+      }
+
+      return { error: null };
     } catch (error) {
-      return { error: error as Error };
+      return { error: new Error(`Une erreur inattendue s'est produite: ${error instanceof Error ? error.message : 'Erreur inconnue'}`) };
     }
   };
 

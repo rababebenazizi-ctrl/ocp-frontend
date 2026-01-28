@@ -14,7 +14,7 @@ export default function Loader({ size = 'md', text }: LoaderProps) {
 
   return (
     <div className="flex flex-col items-center justify-center gap-3">
-      <Loader2 className={`${sizeClasses[size]} animate-spin text-blue-600`} />
+      <Loader2 className={`${sizeClasses[size]} animate-spin text-green-600`} />
       {text && <p className="text-slate-600 text-sm">{text}</p>}
     </div>
   );

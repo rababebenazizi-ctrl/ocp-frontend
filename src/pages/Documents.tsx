@@ -127,7 +127,7 @@ export default function Documents() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-[#F9FAFB]">
+      <div className="flex items-center justify-center min-h-screen bg-white">
         <Loader size="lg" text="Chargement des documents..." />
       </div>
     );
@@ -140,7 +140,7 @@ export default function Documents() {
         subtitle="Recherchez, filtrez et gérez tous vos documents"
       />
 
-      <div className="pl-20 pr-4 sm:pl-6 sm:pr-6 lg:pl-8 lg:pr-8 py-6 lg:py-8 space-y-6 bg-[#F9FAFB] min-h-screen max-w-[1920px] mx-auto">
+      <div className="pl-20 pr-4 sm:pl-6 sm:pr-6 lg:pl-8 lg:pr-8 py-6 lg:py-8 space-y-6 bg-white min-h-screen max-w-[1920px] mx-auto">
         <div className="bg-white rounded-xl shadow-lg border border-[#E5E7EB] p-6">
           <div className="flex flex-col lg:flex-row gap-4 mb-6">
             <div className="flex-1 relative">
@@ -150,7 +150,7 @@ export default function Documents() {
                 placeholder="Rechercher un document..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#3BA3F2] focus:border-transparent"
+                className="w-full pl-10 pr-4 py-3 border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#009639] focus:border-transparent"
               />
             </div>
 
@@ -158,7 +158,7 @@ export default function Documents() {
               <select
                 value={filterType}
                 onChange={(e) => setFilterType(e.target.value)}
-                className="px-4 py-3 border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#3BA3F2] bg-white"
+                className="px-4 py-3 border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#009639] bg-white"
               >
                 <option value="all">Tous les types</option>
                 <option value="pdf">PDF</option>
@@ -169,7 +169,7 @@ export default function Documents() {
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as 'name' | 'date' | 'size')}
-                className="px-4 py-3 border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#3BA3F2] bg-white"
+                className="px-4 py-3 border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#009639] bg-white"
               >
                 <option value="date">Date</option>
                 <option value="name">Nom</option>
@@ -178,7 +178,7 @@ export default function Documents() {
 
               <button
                 onClick={() => setSortOrder(order => order === 'asc' ? 'desc' : 'asc')}
-                className="px-4 py-3 border border-[#E5E7EB] rounded-lg hover:bg-[#F9FAFB] transition-colors"
+                className="px-4 py-3 border border-[#E5E7EB] rounded-lg hover:bg-white transition-colors"
               >
                 <ArrowUpDown className="w-5 h-5 text-[#6B7280]" />
               </button>
@@ -193,11 +193,11 @@ export default function Documents() {
             {filteredDocuments.map((doc) => (
               <div
                 key={doc.id}
-                className="flex items-center justify-between p-4 border border-[#E5E7EB] rounded-lg hover:bg-[#F9FAFB] transition-colors"
+                className="flex items-center justify-between p-4 border border-[#E5E7EB] rounded-lg hover:bg-white transition-colors"
               >
                 <div className="flex items-center gap-4 flex-1 min-w-0">
-                  <div className="w-12 h-12 bg-gradient-to-br from-[#E3F2FD] to-[#BBDEFB] rounded-lg flex items-center justify-center flex-shrink-0">
-                    <FileText className="w-6 h-6 text-[#3BA3F2]" />
+                  <div className="w-12 h-12 bg-gradient-to-br from-[#E8F8F5] to-[#C8E6C9] rounded-lg flex items-center justify-center flex-shrink-0">
+                    <FileText className="w-6 h-6 text-[#009639]" />
                   </div>
 
                   <div className="flex-1 min-w-0">
@@ -220,13 +220,13 @@ export default function Documents() {
 
                 <div className="flex items-center gap-2">
                   <button
-                    className="p-2 text-[#3BA3F2] hover:bg-[#E3F2FD] rounded-lg transition-colors"
+                    className="p-2 text-[#009639] hover:bg-[#E8F8F5] rounded-lg transition-colors"
                     title="Voir"
                   >
                     <Eye className="w-5 h-5" />
                   </button>
                   <button
-                    className="p-2 text-[#36C98E] hover:bg-[#E8F8F5] rounded-lg transition-colors"
+                    className="p-2 text-[#009639] hover:bg-[#E8F8F5] rounded-lg transition-colors"
                     title="Télécharger"
                   >
                     <Download className="w-5 h-5" />

@@ -5,11 +5,13 @@ import FileDropzone from '../components/Upload/FileDropzone';
 import UploadedFileItem from '../components/Upload/UploadedFileItem';
 import Loader from '../components/Loader';
 import { useUploader } from '../hooks/useUploader';
+import { useLanguage } from '../hooks/useLanguage';
 
 export default function DocUploader() {
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [uploadSuccess, setUploadSuccess] = useState(false);
-  const { uploadFiles, uploading, error, progress, responseMessage } = useUploader();
+  const { uploadFiles, uploading, error, progress } = useUploader();
+  const { t } = useLanguage();
 
   const handleFilesSelected = (files: File[]) => {
     setSelectedFiles(prev => [...prev, ...files]);
@@ -35,24 +37,26 @@ export default function DocUploader() {
   return (
     <>
       <Header
-        title="Importation de Documents"
-        subtitle="Téléversez vos documents pour alimenter la base de connaissances intelligente"
+        title={t.docUploader.title}
+        subtitle={t.docUploader.subtitle}
       />
 
-      <div className="pl-20 pr-4 pt-4 pb-4 sm:pl-6 sm:pr-6 sm:pt-6 sm:pb-6 lg:pl-8 lg:pr-8 lg:pt-8 lg:pb-8 max-w-7xl mx-auto min-h-screen">
+      <div className="pl-4 pr-4 pt-4 pb-4 sm:pl-4 sm:pr-4 sm:pt-4 sm:pb-4 lg:pl-6 lg:pr-6 lg:pt-6 lg:pb-6 max-w-7xl mx-auto min-h-screen bg-white dark:bg-[#0D1F1A] transition-colors">
         {/* Alerts */}
         {uploadSuccess && (
-          <div className="bg-[#E9F8EE] border border-[#5FCC83] text-[#3A3A3C] px-6 py-4 rounded-[14px] flex items-center gap-3 mb-6 shadow-sm">
-            <CheckCircle className="w-5 h-5 text-[#5FCC83]" />
+          <div className="bg-[#E9F8EE] dark:bg-green-900/20 border border-[#5FCC83] dark:border-green-800 text-[#3A3A3C] dark:text-green-400 px-6 py-4 rounded-[14px] flex items-center gap-3 mb-6 shadow-sm">
+            <CheckCircle className="w-5 h-5 text-[#5FCC83] dark:text-green-400" />
             <div>
-              <span className="font-medium">Documents téléversés avec succès !</span>
-              {responseMessage && <p className="text-sm mt-1">{responseMessage}</p>}
+              <p className="font-semibold text-base">{t.docUploader.uploadSuccess}</p>
+              <p className="text-sm mt-1 text-[#3A3A3C]/80 dark:text-green-400/80">
+                Vos documents ont été téléversés et sont maintenant disponibles pour l'analyse IA.
+              </p>
             </div>
           </div>
         )}
 
         {error && (
-          <div className="bg-red-50 border border-red-200 text-red-700 px-6 py-4 rounded-xl flex items-center gap-3 mb-6 shadow-sm">
+          <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 px-6 py-4 rounded-xl flex items-center gap-3 mb-6 shadow-sm">
             <AlertCircle className="w-5 h-5" />
             <span className="font-medium">{error}</span>
           </div>
@@ -61,26 +65,26 @@ export default function DocUploader() {
         {/* Main Two-Column Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
           {/* LEFT CARD - Simple & Secure Upload */}
-          <div className="bg-white rounded-[14px] border border-[#EAECEF] p-4 sm:p-6 lg:p-8 shadow-sm">
+          <div className="bg-white dark:bg-slate-800/50 rounded-[14px] border border-[#EAECEF] dark:border-slate-700 p-4 sm:p-6 lg:p-8 shadow-sm">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 bg-[#ECF4FF] rounded-xl flex items-center justify-center">
-                <Upload className="w-6 h-6 text-[#4EA8DE]" />
+              <div className="w-12 h-12 bg-[#E8F8F5] rounded-xl flex items-center justify-center">
+                <Upload className="w-6 h-6 text-[#009639]" />
               </div>
-              <h2 className="text-xl font-semibold text-[#3A3A3C]">Téléversement Sécurisé</h2>
+              <h2 className="text-xl font-semibold text-[#3A3A3C] dark:text-slate-200">{t.docUploader.secureUpload}</h2>
             </div>
 
-            <p className="text-slate-600 mb-6 leading-relaxed text-sm">
-              Votre contenu est stocké en toute sécurité et devient consultable via nos pipelines IA.
+            <p className="text-slate-600 dark:text-slate-400 mb-6 leading-relaxed text-sm">
+              {t.docUploader.secureUploadDesc}
             </p>
 
             <div className="space-y-5 mb-8">
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 bg-[#ECF4FF] rounded-xl flex items-center justify-center flex-shrink-0">
-                  <span className="text-[#4EA8DE] font-bold text-lg">1</span>
+                <div className="w-10 h-10 bg-[#E8F8F5] rounded-xl flex items-center justify-center flex-shrink-0">
+                  <span className="text-[#009639] font-bold text-lg">1</span>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-[#3A3A3C] mb-1">Importation</h3>
-                  <p className="text-sm text-slate-600">Glissez-déposez vos fichiers ou sélectionnez-les depuis votre appareil.</p>
+                  <h3 className="font-semibold text-[#3A3A3C] dark:text-slate-200 mb-1">{t.docUploader.step1Title}</h3>
+                  <p className="text-sm text-slate-600 dark:text-slate-400">{t.docUploader.step1Desc}</p>
                 </div>
               </div>
 
@@ -89,57 +93,57 @@ export default function DocUploader() {
                   <span className="text-[#5FCC83] font-bold text-lg">2</span>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-[#3A3A3C] mb-1">Traitement</h3>
-                  <p className="text-sm text-slate-600">Les documents sont analysés, normalisés et indexés automatiquement.</p>
+                  <h3 className="font-semibold text-[#3A3A3C] dark:text-slate-200 mb-1">{t.docUploader.step2Title}</h3>
+                  <p className="text-sm text-slate-600 dark:text-slate-400">{t.docUploader.step2Desc}</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 bg-[#ECF4FF] rounded-xl flex items-center justify-center flex-shrink-0">
-                  <span className="text-[#4EA8DE] font-bold text-lg">3</span>
+                <div className="w-10 h-10 bg-[#E8F8F5] rounded-xl flex items-center justify-center flex-shrink-0">
+                  <span className="text-[#009639] font-bold text-lg">3</span>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-[#3A3A3C] mb-1">Recherche</h3>
-                  <p className="text-sm text-slate-600">L'information devient instantanément accessible via les services OCP Assistant, Smart Solution et la recherche IA.</p>
+                  <h3 className="font-semibold text-[#3A3A3C] dark:text-slate-200 mb-1">{t.docUploader.step3Title}</h3>
+                  <p className="text-sm text-slate-600 dark:text-slate-400">{t.docUploader.step3Desc}</p>
                 </div>
               </div>
             </div>
 
             {/* Features List */}
-            <div className="bg-[#ECF4FF] rounded-[14px] p-5 border border-[#EAECEF] mb-6">
+            <div className="bg-[#E8F8F5] dark:bg-slate-800/50 rounded-[14px] p-5 border border-[#EAECEF] dark:border-slate-700 mb-6">
               <div className="grid grid-cols-2 gap-4">
                 <div className="flex items-center gap-3">
-                  <Cloud className="w-5 h-5 text-[#4EA8DE]" />
-                  <span className="text-sm font-medium text-[#3A3A3C]">Stockage Sécurisé</span>
+                  <Cloud className="w-5 h-5 text-[#009639]" />
+                  <span className="text-sm font-medium text-[#3A3A3C] dark:text-slate-200">{t.docUploader.secureStorage}</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <Zap className="w-5 h-5 text-[#5FCC83]" />
-                  <span className="text-sm font-medium text-[#3A3A3C]">Traitement Rapide</span>
+                  <span className="text-sm font-medium text-[#3A3A3C] dark:text-slate-200">{t.docUploader.fastProcessing}</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Search className="w-5 h-5 text-[#4EA8DE]" />
-                  <span className="text-sm font-medium text-[#3A3A3C]">Recherche IA</span>
+                  <Search className="w-5 h-5 text-[#009639]" />
+                  <span className="text-sm font-medium text-[#3A3A3C] dark:text-slate-200">{t.docUploader.aiSearch}</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <Shield className="w-5 h-5 text-[#5FCC83]" />
-                  <span className="text-sm font-medium text-[#3A3A3C]">Sécurité</span>
+                  <span className="text-sm font-medium text-[#3A3A3C] dark:text-slate-200">{t.docUploader.security}</span>
                 </div>
               </div>
             </div>
 
             {/* Supported Formats */}
-            <div className="bg-white rounded-[14px] p-5 border border-[#EAECEF]">
-              <h4 className="font-semibold text-[#3A3A3C] mb-3 text-sm">Format supporté</h4>
+            <div className="bg-white dark:bg-slate-800/50 rounded-[14px] p-5 border border-[#EAECEF] dark:border-slate-700">
+              <h4 className="font-semibold text-[#3A3A3C] dark:text-slate-200 mb-3 text-sm">{t.docUploader.supportedFormat}</h4>
               <div className="flex flex-wrap gap-2">
-                <span className="px-3 py-1 bg-[#ECF4FF] text-[#4EA8DE] rounded-lg text-xs font-medium">PDF (.pdf)</span>
+                <span className="px-3 py-1 bg-[#E8F8F5] dark:bg-slate-700 text-[#009639] dark:text-green-400 rounded-lg text-xs font-medium">PDF (.pdf)</span>
               </div>
             </div>
           </div>
 
           {/* RIGHT CARD - Upload Documents */}
           <div className="space-y-6">
-            <div className="bg-white rounded-[14px] border border-[#EAECEF] p-4 sm:p-6 lg:p-8 shadow-sm">
-              <h2 className="text-xl font-semibold text-[#3A3A3C] mb-6">Téléversez vos documents</h2>
+            <div className="bg-white dark:bg-slate-800/50 rounded-[14px] border border-[#EAECEF] dark:border-slate-700 p-4 sm:p-6 lg:p-8 shadow-sm">
+              <h2 className="text-xl font-semibold text-[#3A3A3C] dark:text-slate-200 mb-6">{t.docUploader.uploadYourDocs}</h2>
 
               <FileDropzone
                 onFilesSelected={handleFilesSelected}
@@ -148,46 +152,46 @@ export default function DocUploader() {
               />
 
               <div className="mt-4 text-center">
-                <p className="text-sm text-slate-600 mb-4">Drag & drop ou cliquez pour sélectionner</p>
+                <p className="text-sm text-slate-600 dark:text-slate-400 mb-4">{t.docUploader.dragDropOrClick}</p>
                 <button
                   onClick={() => document.querySelector('input[type="file"]')?.click()}
-                  className="px-6 py-3 bg-[#2979FF] text-white rounded-xl font-medium hover:bg-[#2565d6] transition-colors shadow-sm inline-flex items-center gap-2"
+                  className="px-6 py-3 bg-[#009639] text-white rounded-xl font-medium hover:bg-[#007A2E] transition-colors shadow-sm inline-flex items-center gap-2"
                 >
                   <Upload className="w-5 h-5" />
-                  Sélectionner des fichiers
+                  {t.docUploader.selectFiles}
                 </button>
               </div>
             </div>
 
             {/* Cloud Integration */}
-            <div className="bg-white rounded-[14px] border border-[#EAECEF] p-4 sm:p-6 lg:p-8 shadow-sm">
+            <div className="bg-white dark:bg-slate-800/50 rounded-[14px] border border-[#EAECEF] dark:border-slate-700 p-4 sm:p-6 lg:p-8 shadow-sm">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-[#E9F8EE] rounded-xl flex items-center justify-center">
+                <div className="w-10 h-10 bg-[#E9F8EE] dark:bg-slate-700 rounded-xl flex items-center justify-center">
                   <Cloud className="w-5 h-5 text-[#5FCC83]" />
                 </div>
-                <h3 className="text-lg font-semibold text-[#3A3A3C]">Intégration Cloud OCP</h3>
+                <h3 className="text-lg font-semibold text-[#3A3A3C] dark:text-slate-200">{t.docUploader.cloudIntegration}</h3>
               </div>
 
-              <p className="text-slate-600 text-sm mb-4 leading-relaxed">
-                Les fichiers sont transférés en toute sécurité vers l'espace de stockage interne OCP grâce à un compte de service n8n.
+              <p className="text-slate-600 dark:text-slate-400 text-sm mb-4 leading-relaxed">
+                {t.docUploader.cloudIntegrationDesc}
               </p>
 
               <div className="space-y-2">
-                <div className="flex items-center gap-2 text-sm text-slate-700">
+                <div className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
                   <CheckCircle className="w-4 h-4 text-[#5FCC83]" />
-                  <span>Téléversement par lots</span>
+                  <span>{t.docUploader.batchUpload}</span>
                 </div>
-                <div className="flex items-center gap-2 text-sm text-slate-700">
+                <div className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
                   <CheckCircle className="w-4 h-4 text-[#5FCC83]" />
-                  <span>Aucun OAuth requis</span>
+                  <span>{t.docUploader.noOAuth}</span>
                 </div>
-                <div className="flex items-center gap-2 text-sm text-slate-700">
+                <div className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
                   <CheckCircle className="w-4 h-4 text-[#5FCC83]" />
-                  <span>Traitement automatisé</span>
+                  <span>{t.docUploader.automatedProcessing}</span>
                 </div>
-                <div className="flex items-center gap-2 text-sm text-slate-700">
+                <div className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
                   <CheckCircle className="w-4 h-4 text-[#5FCC83]" />
-                  <span>Indexation immédiate après upload</span>
+                  <span>{t.docUploader.immediateIndexing}</span>
                 </div>
               </div>
             </div>
@@ -196,21 +200,21 @@ export default function DocUploader() {
 
         {/* Selected Files Section */}
         {selectedFiles.length > 0 && (
-          <div className="bg-white rounded-[14px] border border-[#EAECEF] p-4 sm:p-6 lg:p-8 shadow-sm">
+          <div className="bg-white dark:bg-slate-800/50 rounded-[14px] border border-[#EAECEF] dark:border-slate-700 p-4 sm:p-6 lg:p-8 shadow-sm">
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-[#ECF4FF] rounded-xl flex items-center justify-center">
-                  <FileText className="w-5 h-5 text-[#4EA8DE]" />
+                <div className="w-10 h-10 bg-[#E8F8F5] dark:bg-slate-700 rounded-xl flex items-center justify-center">
+                  <FileText className="w-5 h-5 text-[#009639]" />
                 </div>
-                <h3 className="text-xl font-semibold text-[#3A3A3C]">
-                  Fichiers sélectionnés ({selectedFiles.length})
+                <h3 className="text-xl font-semibold text-[#3A3A3C] dark:text-slate-200">
+                  {t.docUploader.selectedFiles} ({selectedFiles.length})
                 </h3>
               </div>
               <button
                 onClick={() => setSelectedFiles([])}
-                className="text-sm text-red-600 hover:text-red-700 font-medium hover:underline"
+                className="text-sm text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 font-medium hover:underline"
               >
-                Effacer tout
+                {t.docUploader.clearAll}
               </button>
             </div>
 
@@ -227,14 +231,14 @@ export default function DocUploader() {
 
             {uploading && (
               <div className="space-y-3 mb-6">
-                <Loader size="md" text="Téléversement en cours..." />
-                <div className="w-full bg-slate-200 rounded-full h-3">
+                <Loader size="md" text={t.docUploader.uploadingInProgress} />
+                <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-3">
                   <div
-                    className="bg-[#2979FF] h-3 rounded-full transition-all duration-300"
+                    className="bg-[#009639] h-3 rounded-full transition-all duration-300"
                     style={{ width: `${progress}%` }}
                   ></div>
                 </div>
-                <p className="text-sm text-slate-600 text-center font-medium">{Math.round(progress)}%</p>
+                <p className="text-sm text-slate-600 dark:text-slate-400 text-center font-medium">{Math.round(progress)}%</p>
               </div>
             )}
 
@@ -242,10 +246,10 @@ export default function DocUploader() {
               <button
                 onClick={handleUpload}
                 disabled={uploading}
-                className="w-full bg-[#2979FF] text-white py-4 rounded-xl font-semibold hover:bg-[#2565d6] transition-all shadow-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="w-full bg-[#009639] text-white py-4 rounded-xl font-semibold hover:bg-[#007A2E] transition-all shadow-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 <Upload className="w-5 h-5" />
-                Téléverser {selectedFiles.length} {selectedFiles.length === 1 ? 'document' : 'documents'}
+                {t.docUploader.uploadButton} {selectedFiles.length} {selectedFiles.length === 1 ? t.docUploader.document : t.docUploader.documents}
               </button>
             )}
           </div>

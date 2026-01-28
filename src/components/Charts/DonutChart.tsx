@@ -8,7 +8,7 @@ interface DonutChartProps {
 export default function DonutChart({
   percentage,
   label,
-  color = '#3BA3F2',
+  color = '#009639',
   size = 120
 }: DonutChartProps) {
   const strokeWidth = 12;

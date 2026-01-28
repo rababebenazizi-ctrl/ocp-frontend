@@ -14,8 +14,8 @@ export default function BarChart({ data, title, valueFormatter }: BarChartProps)
   const maxValue = Math.max(...data.map(d => d.value));
 
   const defaultColors = [
-    '#3BA3F2',
-    '#36C98E',
+    '#009639',
+    '#009639',
     '#FF9800',
     '#9C27B0',
     '#F44336',

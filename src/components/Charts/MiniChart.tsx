@@ -4,7 +4,7 @@ interface MiniChartProps {
   label?: string;
 }
 
-export default function MiniChart({ data, color = '#3BA3F2', label }: MiniChartProps) {
+export default function MiniChart({ data, color = '#009639', label }: MiniChartProps) {
   const max = Math.max(...data);
   const min = Math.min(...data);
   const range = max - min || 1;

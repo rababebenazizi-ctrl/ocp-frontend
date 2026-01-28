@@ -10,17 +10,15 @@ import Register from '../pages/Auth/Register';
 import ForgotPassword from '../pages/Auth/ForgotPassword';
 import ResetPassword from '../pages/Auth/ResetPassword';
 import LoginWithCode from '../pages/Auth/LoginWithCode';
-import PendingApproval from '../pages/Auth/PendingApproval';
 import Home from '../pages/Home';
 import About from '../pages/About';
 import DocUploader from '../pages/DocUploader';
 import Assistant from '../pages/Assistant';
 import SmartSolution from '../pages/SmartSolution';
 import Settings from '../pages/Settings';
-import AccessManagement from '../pages/AccessManagement';
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
-  const { user, profile, loading } = useAuth();
+  const { user, loading } = useAuth();
 
   if (loading) {
     return (
@@ -32,10 +30,6 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
 
   if (!user) {
     return <Navigate to="/login" replace />;
-  }
-
-  if (profile && profile.access_status !== 'approved') {
-    return <Navigate to="/pending-approval" replace />;
   }
 
   return <>{children}</>;
@@ -63,11 +57,10 @@ function DashboardLayout({ children }: { children: React.ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen" style={{ backgroundColor: '#F8F9FB' }}>
-      {/* Bouton hamburger pour mobile */}
+    <div className="flex min-h-screen bg-white">
       <button
         onClick={() => setSidebarOpen(true)}
-        className="fixed top-4 left-4 z-30 lg:hidden p-3 bg-gradient-to-br from-[#36C98E] to-[#3BA3F2] text-white rounded-xl shadow-lg hover:shadow-xl transition-all"
+        className="fixed top-4 left-4 z-30 lg:hidden p-3 bg-[#009639] text-white rounded-xl shadow-lg hover:shadow-xl hover:bg-[#007A2E] transition-all"
       >
         <Menu className="w-6 h-6" />
       </button>
@@ -122,10 +115,6 @@ export default function AppRouter() {
               <LoginWithCode />
             </AuthRoute>
           }
-        />
-        <Route
-          path="/pending-approval"
-          element={<PendingApproval />}
         />
 
         <Route
@@ -184,16 +173,6 @@ export default function AppRouter() {
             <ProtectedRoute>
               <DashboardLayout>
                 <Settings />
-              </DashboardLayout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/access-management"
-          element={
-            <ProtectedRoute>
-              <DashboardLayout>
-                <AccessManagement />
               </DashboardLayout>
             </ProtectedRoute>
           }

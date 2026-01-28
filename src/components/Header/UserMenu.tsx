@@ -1,8 +1,9 @@
 import { useState, useRef, useEffect } from 'react';
-import { Settings, LogOut, Sun, Moon, Monitor, Check } from 'lucide-react';
+import { Settings, LogOut, Sun, Moon, Monitor, Check, Languages } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import { useTheme } from '../../context/ThemeContext';
+import { useLanguage } from '../../hooks/useLanguage';
 import UserAvatar from './UserAvatar';
 
 export default function UserMenu() {
@@ -10,6 +11,7 @@ export default function UserMenu() {
   const menuRef = useRef<HTMLDivElement>(null);
   const { profile, signOut } = useAuth();
   const { theme, setTheme } = useTheme();
+  const { language, setLanguage, t } = useLanguage();
   const navigate = useNavigate();
   const [displayName, setDisplayName] = useState('User');
 
@@ -33,8 +35,8 @@ export default function UserMenu() {
   }, []);
 
   const handleLogout = async () => {
+    setIsOpen(false);
     await signOut();
-    navigate('/login');
   };
 
   const themeIcons = {
@@ -44,9 +46,14 @@ export default function UserMenu() {
   };
 
   const themeLabels = {
-    light: 'Light',
-    dark: 'Dark',
-    system: 'System'
+    light: t.common.light,
+    dark: t.common.dark,
+    system: t.common.system
+  };
+
+  const languageLabels = {
+    fr: t.common.french,
+    en: t.common.english
   };
 
   return (
@@ -63,8 +70,8 @@ export default function UserMenu() {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-3 w-72 bg-white dark:bg-[#2D3748] rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 py-2 z-50">
-          <div className="px-4 py-4 border-b border-slate-200 dark:border-slate-700">
+        <div className="absolute right-0 mt-3 w-72 bg-white dark:bg-[#152821] rounded-xl shadow-lg border border-slate-200 dark:border-[#1D3A2F] py-2 z-50">
+          <div className="px-4 py-4 border-b border-slate-200 dark:border-[#1D3A2F]">
             <div className="flex items-center gap-3">
               <UserAvatar
                 name={displayName}
@@ -83,7 +90,7 @@ export default function UserMenu() {
           </div>
 
           <div className="px-4 py-2">
-            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Theme</p>
+            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">{t.common.theme}</p>
             <div className="space-y-1">
               {(['light', 'dark', 'system'] as const).map((themeOption) => {
                 const Icon = themeIcons[themeOption];
@@ -91,14 +98,14 @@ export default function UserMenu() {
                   <button
                     key={themeOption}
                     onClick={() => setTheme(themeOption)}
-                    className="w-full flex items-center justify-between px-3 py-2 text-sm text-[#1A1A1C] dark:text-white hover:bg-[#F4F7FA] dark:hover:bg-slate-700 rounded-lg transition-colors"
+                    className="w-full flex items-center justify-between px-3 py-2 text-sm text-[#1A1A1C] dark:text-white hover:bg-[#F4F7FA] dark:hover:bg-[#0D1F1A] rounded-lg transition-colors"
                   >
                     <div className="flex items-center gap-3">
                       <Icon className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                       <span className="font-medium">{themeLabels[themeOption]}</span>
                     </div>
                     {theme === themeOption && (
-                      <Check className="w-4 h-4 text-[#2563EB] dark:text-[#3BA3F2]" />
+                      <Check className="w-4 h-4 text-[#009639] dark:text-[#009639]" />
                     )}
                   </button>
                 );
@@ -106,27 +113,50 @@ export default function UserMenu() {
             </div>
           </div>
 
-          <div className="border-t border-slate-200 dark:border-slate-700 my-2"></div>
+          <div className="border-t border-slate-200 dark:border-[#1D3A2F] my-2"></div>
+
+          <div className="px-4 py-2">
+            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">{t.common.language}</p>
+            <div className="space-y-1">
+              {(['fr', 'en'] as const).map((lang) => (
+                <button
+                  key={lang}
+                  onClick={() => setLanguage(lang)}
+                  className="w-full flex items-center justify-between px-3 py-2 text-sm text-[#1A1A1C] dark:text-white hover:bg-[#F4F7FA] dark:hover:bg-[#0D1F1A] rounded-lg transition-colors"
+                >
+                  <div className="flex items-center gap-3">
+                    <Languages className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+                    <span className="font-medium">{languageLabels[lang]}</span>
+                  </div>
+                  {language === lang && (
+                    <Check className="w-4 h-4 text-[#009639] dark:text-[#009639]" />
+                  )}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="border-t border-slate-200 dark:border-[#1D3A2F] my-2"></div>
 
           <button
             onClick={() => {
               navigate('/settings');
               setIsOpen(false);
             }}
-            className="w-full flex items-center gap-3 px-4 py-3 text-sm text-[#1A1A1C] dark:text-white hover:bg-[#F4F7FA] dark:hover:bg-slate-700 transition-colors"
+            className="w-full flex items-center gap-3 px-4 py-3 text-sm text-[#1A1A1C] dark:text-white hover:bg-[#F4F7FA] dark:hover:bg-[#0D1F1A] transition-colors"
           >
-            <Settings className="w-4 h-4 text-[#2563EB] dark:text-[#3BA3F2]" />
-            <span className="font-medium">Paramètres</span>
+            <Settings className="w-4 h-4 text-[#009639] dark:text-[#009639]" />
+            <span className="font-medium">{t.common.settings}</span>
           </button>
 
-          <div className="border-t border-slate-200 dark:border-slate-700 my-2"></div>
+          <div className="border-t border-slate-200 dark:border-[#1D3A2F] my-2"></div>
 
           <button
             onClick={handleLogout}
             className="w-full flex items-center gap-3 px-4 py-3 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
           >
             <LogOut className="w-4 h-4" />
-            <span className="font-medium">Déconnexion</span>
+            <span className="font-medium">{t.common.logout}</span>
           </button>
         </div>
       )}

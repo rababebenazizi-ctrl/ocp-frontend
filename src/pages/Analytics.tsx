@@ -95,15 +95,15 @@ export default function Analytics() {
   ];
 
   const serviceUsage = [
-    { label: 'Assistant IA', value: 245, color: '#3BA3F2' },
-    { label: 'Upload Documents', value: 189, color: '#36C98E' },
+    { label: 'Assistant IA', value: 245, color: '#009639' },
+    { label: 'Upload Documents', value: 189, color: '#009639' },
     { label: 'Solutions Smart', value: 156, color: '#FF9800' },
     { label: 'Recherche', value: 98, color: '#9C27B0' }
   ];
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-[#F9FAFB]">
+      <div className="flex items-center justify-center min-h-screen bg-white">
         <Loader size="lg" text="Chargement des analytics..." />
       </div>
     );
@@ -116,14 +116,14 @@ export default function Analytics() {
         subtitle="Insights détaillés sur l'utilisation et les performances de la plateforme"
       />
 
-      <div className="pl-20 pr-4 sm:pl-6 sm:pr-6 lg:pl-8 lg:pr-8 py-6 lg:py-8 space-y-6 bg-[#F9FAFB] min-h-screen max-w-[1920px] mx-auto">
+      <div className="pl-20 pr-4 sm:pl-6 sm:pr-6 lg:pl-8 lg:pr-8 py-6 lg:py-8 space-y-6 bg-white min-h-screen max-w-[1920px] mx-auto">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <StatCard
             title="Total Utilisateurs"
             value={stats.totalUsers}
             icon={Users}
-            bgColor="bg-gradient-to-br from-[#E3F2FD] to-[#BBDEFB]"
-            iconColor="text-[#3BA3F2]"
+            bgColor="bg-gradient-to-br from-[#E8F8F5] to-[#C8E6C9]"
+            iconColor="text-[#009639]"
             change="+12% ce mois"
             trend="up"
           />
@@ -132,7 +132,7 @@ export default function Analytics() {
             value={stats.activeUsers}
             icon={Activity}
             bgColor="bg-gradient-to-br from-[#E8F8F5] to-[#C8E6C9]"
-            iconColor="text-[#36C98E]"
+            iconColor="text-[#009639]"
             change="24h dernières"
             trend="up"
           />
@@ -161,7 +161,7 @@ export default function Analytics() {
             <LineChart
               data={usageData}
               title="Utilisation Quotidienne"
-              color="#3BA3F2"
+              color="#009639"
               trend="up"
               percentage={15}
             />
@@ -172,12 +172,12 @@ export default function Analytics() {
               <DonutChart
                 percentage={stats.successRate}
                 label="Taux de Succès"
-                color="#36C98E"
+                color="#009639"
               />
               <DonutChart
                 percentage={95}
                 label="Satisfaction"
-                color="#3BA3F2"
+                color="#009639"
               />
             </div>
           </div>
@@ -187,7 +187,7 @@ export default function Analytics() {
           <LineChart
             data={performanceData}
             title="Performance Système"
-            color="#36C98E"
+            color="#009639"
             trend="up"
             percentage={2.5}
           />
@@ -199,7 +199,7 @@ export default function Analytics() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="bg-gradient-to-br from-[#3BA3F2] to-[#2B8FD9] rounded-xl shadow-lg p-6 text-white">
+          <div className="bg-gradient-to-br from-[#009639] to-[#007A2E] rounded-xl shadow-lg p-6 text-white">
             <div className="flex items-center justify-between mb-4">
               <Clock className="w-8 h-8" />
               <span className="text-xs bg-white/20 px-3 py-1 rounded-full">Temps réel</span>
@@ -208,7 +208,7 @@ export default function Analytics() {
             <p className="text-white/80 text-sm mt-2">Temps de réponse moyen</p>
           </div>
 
-          <div className="bg-gradient-to-br from-[#36C98E] to-[#2BA976] rounded-xl shadow-lg p-6 text-white">
+          <div className="bg-gradient-to-br from-[#009639] to-[#007A2E] rounded-xl shadow-lg p-6 text-white">
             <div className="flex items-center justify-between mb-4">
               <Zap className="w-8 h-8" />
               <span className="text-xs bg-white/20 px-3 py-1 rounded-full">Performance</span>

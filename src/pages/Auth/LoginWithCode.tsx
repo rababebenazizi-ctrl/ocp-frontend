@@ -45,17 +45,17 @@ export default function LoginWithCode() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#1E2E4A] via-[#274569] to-[#1E2E4A] flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
+    <div className="min-h-screen bg-white flex items-center justify-center p-4">
+      <div className="w-full max-w-lg">
         <div className="text-center mb-8">
           <div className="flex justify-center mb-4">
-            <OCPIndustrieLogo size="lg" showText={false} />
+            <OCPIndustrieLogo size="sm" showText={false} />
           </div>
-          <h1 className="text-3xl font-bold text-white mb-2">OCP Smart Industrie</h1>
-          <p className="text-white/70">Connexion avec code de vérification</p>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">OCP Smart Industrie</h1>
+          <p className="text-gray-600">Connexion avec code de vérification</p>
         </div>
 
-        <div className="bg-white rounded-xl sm:rounded-2xl shadow-2xl p-6 sm:p-8">
+        <div className="bg-white rounded-xl sm:rounded-2xl shadow-xl border border-gray-200 p-6 sm:p-8">
           {!codeSent ? (
             <>
               <div className="mb-6">
@@ -63,7 +63,7 @@ export default function LoginWithCode() {
                 <p className="text-sm text-[#6B7280] mb-3">
                   Entrez votre email et nous vous enverrons un code de vérification à 6 chiffres.
                 </p>
-                <div className="bg-[#E3F2FD] border border-[#90CAF9] text-[#1565C0] px-4 py-3 rounded-xl text-xs">
+                <div className="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-xl text-xs">
                   Cette option est réservée aux comptes existants. Pour créer un nouveau compte, utilisez le lien ci-dessous.
                 </div>
               </div>
@@ -85,7 +85,7 @@ export default function LoginWithCode() {
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full pl-10 pr-4 py-3 border border-[#E5E7EB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#36C98E]"
+                      className="w-full pl-10 pr-4 py-3 border border-[#E5E7EB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#009639]"
                       placeholder="votre@email.com"
                       required
                     />
@@ -95,7 +95,7 @@ export default function LoginWithCode() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-gradient-to-r from-[#36C98E] to-[#3BA3F2] text-white py-3 rounded-xl font-semibold hover:from-[#2EAF7B] hover:to-[#2389D9] transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+                  className="w-full bg-gradient-to-r from-[#009639] to-[#009639] text-white py-3 rounded-xl font-semibold hover:from-[#007A2E] hover:to-[#007A2E] transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
                 >
                   {loading ? (
                     <>
@@ -111,7 +111,7 @@ export default function LoginWithCode() {
               <div className="mt-6 space-y-3">
                 <Link
                   to="/login"
-                  className="flex items-center justify-center gap-2 text-sm text-[#6B7280] hover:text-[#36C98E] transition-colors"
+                  className="flex items-center justify-center gap-2 text-sm text-[#6B7280] hover:text-[#009639] transition-colors"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   Connexion avec mot de passe
@@ -120,7 +120,7 @@ export default function LoginWithCode() {
                   Vous n'avez pas de compte ?{' '}
                   <Link
                     to="/register"
-                    className="text-[#36C98E] hover:text-[#2EAF7B] font-semibold"
+                    className="text-[#009639] hover:text-[#007A2E] font-semibold"
                   >
                     Créer un compte
                   </Link>
@@ -131,7 +131,7 @@ export default function LoginWithCode() {
             <>
               <div className="mb-6">
                 <div className="w-16 h-16 bg-gradient-to-br from-[#E8F8F5] to-[#C8E6C9] rounded-full flex items-center justify-center mx-auto mb-4">
-                  <CheckCircle2 className="w-8 h-8 text-[#36C98E]" />
+                  <CheckCircle2 className="w-8 h-8 text-[#009639]" />
                 </div>
                 <h2 className="text-xl sm:text-2xl font-bold text-[#1A1F2C] mb-2 text-center">Code envoyé !</h2>
                 <p className="text-sm text-[#6B7280] text-center mb-2">
@@ -157,7 +157,7 @@ export default function LoginWithCode() {
                     type="text"
                     value={code}
                     onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                    className="w-full px-4 py-3 border border-[#E5E7EB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#36C98E] text-center text-2xl font-bold tracking-widest"
+                    className="w-full px-4 py-3 border border-[#E5E7EB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#009639] text-center text-2xl font-bold tracking-widest"
                     placeholder="000000"
                     maxLength={6}
                     required
@@ -167,7 +167,7 @@ export default function LoginWithCode() {
                 <button
                   type="submit"
                   disabled={loading || code.length !== 6}
-                  className="w-full bg-gradient-to-r from-[#36C98E] to-[#3BA3F2] text-white py-3 rounded-xl font-semibold hover:from-[#2EAF7B] hover:to-[#2389D9] transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+                  className="w-full bg-gradient-to-r from-[#009639] to-[#009639] text-white py-3 rounded-xl font-semibold hover:from-[#007A2E] hover:to-[#007A2E] transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
                 >
                   {loading ? (
                     <>
@@ -184,14 +184,14 @@ export default function LoginWithCode() {
                 <button
                   onClick={handleSendCode}
                   disabled={loading}
-                  className="text-sm text-[#36C98E] hover:text-[#2EAF7B] font-medium disabled:opacity-50"
+                  className="text-sm text-[#009639] hover:text-[#007A2E] font-medium disabled:opacity-50"
                 >
                   Renvoyer le code
                 </button>
                 <div>
                   <Link
                     to="/login"
-                    className="flex items-center justify-center gap-2 text-sm text-[#6B7280] hover:text-[#36C98E] transition-colors"
+                    className="flex items-center justify-center gap-2 text-sm text-[#6B7280] hover:text-[#009639] transition-colors"
                   >
                     <ArrowLeft className="w-4 h-4" />
                     Retour à la connexion
@@ -201,7 +201,7 @@ export default function LoginWithCode() {
                   Vous n'avez pas de compte ?{' '}
                   <Link
                     to="/register"
-                    className="text-[#36C98E] hover:text-[#2EAF7B] font-semibold"
+                    className="text-[#009639] hover:text-[#007A2E] font-semibold"
                   >
                     Créer un compte
                   </Link>

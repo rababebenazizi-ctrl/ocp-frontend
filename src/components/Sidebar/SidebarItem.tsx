@@ -18,8 +18,8 @@ export default function SidebarItem({ icon: Icon, label, to, onClick }: SidebarI
       onClick={onClick}
       className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${
         isActive
-          ? 'bg-gradient-to-r from-[#36C98E] to-[#3BA3F2] text-white font-semibold shadow-lg'
-          : 'text-white/80 hover:bg-white/10 hover:text-white'
+          ? 'bg-[#009639] dark:bg-[#40B76A] text-white font-semibold shadow-md'
+          : 'text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-700 hover:text-gray-900 dark:hover:text-white'
       }`}
     >
       <Icon className="w-5 h-5" />
